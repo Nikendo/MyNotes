@@ -47,13 +47,6 @@ struct NoteListView: View {
       }
     }
     .hideKeyboardOnTap()
-    .onAppear(perform: viewModel.bindInput)
-    .onChange(of: viewModel.navigationPath) {
-      viewModel.refreshData()
-    }
-    .task {
-      await viewModel.fetchAllNotes()
-    }
   }
   
   private var contentHeaderView: some View {
@@ -63,7 +56,7 @@ struct NoteListView: View {
   }
   
   private var notesList: some View {
-    ForEach(appSettings.notesOrder == .reversed ? viewModel.notes.reversed() : viewModel.notes, id: \.hashValue) { note in
+    ForEach(appSettings.notesOrder == .reversed ? viewModel.notes.reversed() : viewModel.notes, id: \.id) { note in
       NoteCellView(note: note)
         .padding(.horizontal)
         .onTapGesture {

@@ -18,7 +18,6 @@ final class NoteListViewModel: ObservableObject {
   
   private let model: NoteListModel
   
-  @Published private var allNotes: [Note] = []
   @Published var notes: [Note] = []
   @Published var searchableText: String = ""
   @Published var navigationPath: NavigationPath
@@ -26,24 +25,7 @@ final class NoteListViewModel: ObservableObject {
   init(model: NoteListModel, navigationPath: NavigationPath) {
     self.model = model
     self.navigationPath = navigationPath
-  }
-  
-  func fetchAllNotes() async {
-    do {
-      allNotes = try await model.fetchAllNotes()
-    } catch {
-      print(error.localizedDescription)
-    }
-  }
-  
-  func refreshData() {
-    Task {
-      do {
-        allNotes = try await model.fetchAllNotes()
-      } catch {
-        print(error.localizedDescription)
-      }
-    }
+    bindInput()
   }
   
   func deleteNoteUseCase(note: Note) {
@@ -64,11 +46,12 @@ final class NoteListViewModel: ObservableObject {
     navigationPath.append(NavigationCase.newNote)
   }
   
-  func bindInput() {
-    $allNotes.combineLatest($searchableText).compactMap { allNotes, searchableText in
+  private func bindInput() {
+    model.notesPublisher.combineLatest($searchableText).compactMap { allNotes, searchableText in
       guard !searchableText.isEmpty else { return allNotes }
       return allNotes.filter { !$0.title.lowercased().isEmpty ? $0.title.lowercased().contains(searchableText.lowercased()) : $0.message.lowercased().contains(searchableText.lowercased()) }
     }
+    .receive(on: DispatchQueue.main)
     .assign(to: &$notes)
   }
 }

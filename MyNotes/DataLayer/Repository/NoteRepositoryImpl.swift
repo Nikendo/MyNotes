@@ -7,13 +7,20 @@
 
 import SwiftData
 import Foundation
+import Combine
 
 final class NoteRepositoryImpl: NoteRepository {
   
   private let modelContext: ModelContext
+  private let notesSubject = CurrentValueSubject<[Note], Never>([])
+
+  var notesPublisher: AnyPublisher<[Note], Never> {
+    notesSubject.eraseToAnyPublisher()
+  }
   
   init(modelContext: ModelContext) {
     self.modelContext = modelContext
+    try? publishNotes()
   }
   
   func save(note: Note) async throws {
@@ -35,6 +42,7 @@ final class NoteRepositoryImpl: NoteRepository {
     
     guard modelContext.hasChanges else { return }
     try modelContext.save()
+    try publishNotes()
   }
   
   func delete(note: Note) async throws {
@@ -47,11 +55,12 @@ final class NoteRepositoryImpl: NoteRepository {
     
     guard modelContext.hasChanges else { return }
     try modelContext.save()
+    try publishNotes()
   }
-  
-  func fetchAllNotes() async throws -> [Note] {
+
+  private func publishNotes() throws {
     let descriptor = FetchDescriptor<NoteData>()
-    let domainModels = try modelContext.fetch(descriptor).map { Note(from: $0) }
-    return domainModels
+    let notes = try modelContext.fetch(descriptor).map { Note(from: $0) }
+    notesSubject.send(notes)
   }
 }
