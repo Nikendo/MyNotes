@@ -14,6 +14,25 @@ Built with the Xcode 26 SDK (required for Liquid Glass). Light mode only.
 After any code change: build + run tests of the affected module. Never report "done" until the build is green.
 If UI changed, check the screen in the simulator (screenshot) on iOS 26, and on iOS 17/18 if `#available` branches were touched.
 
+## File headers
+
+Every new Swift file starts with this header:
+
+```swift
+//
+//  FileName.swift
+//  MyNotes
+//
+//  Created by <Author Name> on <dd.MM.yyyy>.
+//
+```
+
+- `<Author Name>` is the real name of the developer you are working for, taken from `git config user.name` exactly as written there (don't reorder first/last name).
+  If it is not set, ask the developer for their name — never invent one or copy it from other files.
+- `<dd.MM.yyyy>` is the file's creation date. The second line is the target name: `MyNotes` or `MyNotesTests`.
+
+Don't change the header (author or date) of existing files.
+
 ## Architecture
 
 Modules and dependency direction (arrow = "depends on"):
