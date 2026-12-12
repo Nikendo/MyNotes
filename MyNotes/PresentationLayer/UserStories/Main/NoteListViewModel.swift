@@ -21,20 +21,28 @@ final class NoteListViewModel: ObservableObject {
   @Published var notes: [Note] = []
   @Published var searchableText: String = ""
   @Published var navigationPath: NavigationPath
-  
+  @Published private(set) var noteToDelete: Note?
+
   init(model: NoteListModel, navigationPath: NavigationPath) {
     self.model = model
     self.navigationPath = navigationPath
     bindInput()
   }
-  
-  func deleteNoteUseCase(note: Note) {
-    Task {
-      do {
-        try await model.deleteNoteUseCase(note: note)
-      } catch {
-        print(error.localizedDescription)
-      }
+
+  func requestDelete(note: Note) {
+    noteToDelete = note
+  }
+
+  func cancelDelete() {
+    noteToDelete = nil
+  }
+
+  func confirmDelete(note: Note) async {
+    noteToDelete = nil
+    do {
+      try await model.deleteNoteUseCase(note: note)
+    } catch {
+      print(error.localizedDescription)
     }
   }
   

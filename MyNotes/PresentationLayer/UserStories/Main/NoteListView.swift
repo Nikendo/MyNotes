@@ -39,6 +39,26 @@ struct NoteListView: View {
       .listStyle(.inset)
       .scrollContentBackground(.hidden)
       .listRowSpacing(16)
+      .confirmationDialog(
+        Text(L10n.NoteList.deleteConfirmationTitle),
+        isPresented: isDeleteConfirmationPresented,
+        titleVisibility: .visible,
+        presenting: viewModel.noteToDelete
+      ) { note in
+        Button(role: .destructive) {
+          Task { await viewModel.confirmDelete(note: note) }
+        } label: {
+          Text(L10n.NoteList.delete)
+        }
+        .accessibilityIdentifier(A11y.NoteList.confirmDeleteButtonID)
+        Button(role: .cancel) {
+          viewModel.cancelDelete()
+        } label: {
+          Text(L10n.NoteList.cancel)
+        }
+      } message: { _ in
+        Text(L10n.NoteList.deleteConfirmationMessage)
+      }
       .background(appSettings.appTheme.backgroundColor)
       .ignoresSafeArea(.container)
       .customNavigationBar(searchableText: $viewModel.searchableText)
@@ -66,13 +86,22 @@ struct NoteListView: View {
         .accessibilityIdentifier(A11y.NoteList.noteCellID)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
           Button(
-            role: .destructive,
-            action: { viewModel.deleteNoteUseCase(note: note) },
+            action: { viewModel.requestDelete(note: note) },
             label: { Label(L10n.NoteList.delete, systemImage: "trash") }
           )
+          .labelStyle(.iconOnly)
           .tint(appSettings.appTheme.backgroundColor)
         }
     }
+  }
+
+  private var isDeleteConfirmationPresented: Binding<Bool> {
+    Binding(
+      get: { viewModel.noteToDelete != nil },
+      set: { isPresented in
+        if !isPresented { viewModel.cancelDelete() }
+      }
+    )
   }
 }
 

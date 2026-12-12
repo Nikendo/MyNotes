@@ -15,6 +15,21 @@ enum L10n {
       defaultValue: "Delete",
       comment: "Swipe action that deletes a note"
     )
+    static let deleteConfirmationTitle = LocalizedStringResource(
+      "noteList.deleteConfirmation.title",
+      defaultValue: "Delete this note?",
+      comment: "Title of the dialog that confirms deleting a note"
+    )
+    static let deleteConfirmationMessage = LocalizedStringResource(
+      "noteList.deleteConfirmation.message",
+      defaultValue: "The note will be deleted permanently. This can't be undone.",
+      comment: "Message of the dialog that confirms deleting a note"
+    )
+    static let cancel = LocalizedStringResource(
+      "noteList.cancel",
+      defaultValue: "Cancel",
+      comment: "Button that closes the delete confirmation without deleting"
+    )
     static let searchPlaceholder = LocalizedStringResource(
       "noteList.searchPlaceholder",
       defaultValue: "Searchable note...",

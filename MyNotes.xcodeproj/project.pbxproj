@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		73B0C0212F1A000100A1B2C3 /* NoteListViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0202F1A000100A1B2C3 /* NoteListViewModelTests.swift */; };
 		73B0C0112F1A000100A1B2C3 /* NotesSchemaV1.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0102F1A000100A1B2C3 /* NotesSchemaV1.swift */; };
 		73B0C0132F1A000100A1B2C3 /* NotesMigrationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0122F1A000100A1B2C3 /* NotesMigrationPlan.swift */; };
 		73B0C0152F1A000100A1B2C3 /* NotesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0142F1A000100A1B2C3 /* NotesStore.swift */; };
@@ -72,6 +73,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		73B0C0202F1A000100A1B2C3 /* NoteListViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteListViewModelTests.swift; sourceTree = "<group>"; };
 		73B0C0102F1A000100A1B2C3 /* NotesSchemaV1.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesSchemaV1.swift; sourceTree = "<group>"; };
 		73B0C0122F1A000100A1B2C3 /* NotesMigrationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesMigrationPlan.swift; sourceTree = "<group>"; };
 		73B0C0142F1A000100A1B2C3 /* NotesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesStore.swift; sourceTree = "<group>"; };
@@ -195,6 +197,7 @@
 			isa = PBXGroup;
 			children = (
 				737365342E2A87B800332472 /* MapperTests */,
+				73B0C0222F1A000100A1B2C3 /* PresentationTests */,
 				73B0C0092F1A000100A1B2C3 /* RepositoryTests */,
 				73B0C0192F1A000100A1B2C3 /* SchemaTests */,
 				73B0C0072F1A000100A1B2C3 /* StorageStateTests.swift */,
@@ -291,6 +294,14 @@
 				73B0C0162F1A000100A1B2C3 /* NotesMigrationPlanTests.swift */,
 			);
 			path = SchemaTests;
+			sourceTree = "<group>";
+		};
+		73B0C0222F1A000100A1B2C3 /* PresentationTests */ = {
+			isa = PBXGroup;
+			children = (
+				73B0C0202F1A000100A1B2C3 /* NoteListViewModelTests.swift */,
+			);
+			path = PresentationTests;
 			sourceTree = "<group>";
 		};
 		73924C5D2CB88F660034D62E /* DataLayer */ = {
@@ -571,6 +582,7 @@
 				737365362E2A880900332472 /* MapperTests.swift in Sources */,
 				73B0C0062F1A000100A1B2C3 /* NoteRepositoryImplTests.swift in Sources */,
 				73B0C0082F1A000100A1B2C3 /* StorageStateTests.swift in Sources */,
+				73B0C0212F1A000100A1B2C3 /* NoteListViewModelTests.swift in Sources */,
 				73B0C0172F1A000100A1B2C3 /* NotesMigrationPlanTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

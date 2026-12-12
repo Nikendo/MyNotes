@@ -199,6 +199,24 @@
         }
       }
     },
+    "noteList.cancel" : {
+      "comment" : "Button that closes the delete confirmation without deleting",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмена"
+          }
+        }
+      }
+    },
     "noteList.delete" : {
       "comment" : "Swipe action that deletes a note",
       "extractionState" : "manual",
@@ -213,6 +231,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удалить"
+          }
+        }
+      }
+    },
+    "noteList.deleteConfirmation.message" : {
+      "comment" : "Message of the dialog that confirms deleting a note",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The note will be deleted permanently. This can't be undone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заметка будет удалена навсегда. Это действие нельзя отменить."
+          }
+        }
+      }
+    },
+    "noteList.deleteConfirmation.title" : {
+      "comment" : "Title of the dialog that confirms deleting a note",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this note?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить заметку?"
           }
         }
       }
