@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		73B0C0112F1A000100A1B2C3 /* NotesSchemaV1.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0102F1A000100A1B2C3 /* NotesSchemaV1.swift */; };
+		73B0C0132F1A000100A1B2C3 /* NotesMigrationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0122F1A000100A1B2C3 /* NotesMigrationPlan.swift */; };
+		73B0C0152F1A000100A1B2C3 /* NotesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0142F1A000100A1B2C3 /* NotesStore.swift */; };
+		73B0C0172F1A000100A1B2C3 /* NotesMigrationPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0162F1A000100A1B2C3 /* NotesMigrationPlanTests.swift */; };
 		73B0C00B2F1A000100A1B2C3 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C00A2F1A000100A1B2C3 /* L10n.swift */; };
 		73B0C00D2F1A000100A1B2C3 /* A11y.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C00C2F1A000100A1B2C3 /* A11y.swift */; };
 		73B0C0022F1A000100A1B2C3 /* StorageState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0012F1A000100A1B2C3 /* StorageState.swift */; };
@@ -68,6 +72,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		73B0C0102F1A000100A1B2C3 /* NotesSchemaV1.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesSchemaV1.swift; sourceTree = "<group>"; };
+		73B0C0122F1A000100A1B2C3 /* NotesMigrationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesMigrationPlan.swift; sourceTree = "<group>"; };
+		73B0C0142F1A000100A1B2C3 /* NotesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesStore.swift; sourceTree = "<group>"; };
+		73B0C0162F1A000100A1B2C3 /* NotesMigrationPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesMigrationPlanTests.swift; sourceTree = "<group>"; };
 		73B0C00A2F1A000100A1B2C3 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
 		73B0C00C2F1A000100A1B2C3 /* A11y.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = A11y.swift; sourceTree = "<group>"; };
 		73B0C0012F1A000100A1B2C3 /* StorageState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageState.swift; sourceTree = "<group>"; };
@@ -188,6 +196,7 @@
 			children = (
 				737365342E2A87B800332472 /* MapperTests */,
 				73B0C0092F1A000100A1B2C3 /* RepositoryTests */,
+				73B0C0192F1A000100A1B2C3 /* SchemaTests */,
 				73B0C0072F1A000100A1B2C3 /* StorageStateTests.swift */,
 			);
 			path = MyNotesTests;
@@ -266,6 +275,24 @@
 			path = Entity;
 			sourceTree = "<group>";
 		};
+		73B0C0182F1A000100A1B2C3 /* Schema */ = {
+			isa = PBXGroup;
+			children = (
+				73B0C0122F1A000100A1B2C3 /* NotesMigrationPlan.swift */,
+				73B0C0102F1A000100A1B2C3 /* NotesSchemaV1.swift */,
+				73B0C0142F1A000100A1B2C3 /* NotesStore.swift */,
+			);
+			path = Schema;
+			sourceTree = "<group>";
+		};
+		73B0C0192F1A000100A1B2C3 /* SchemaTests */ = {
+			isa = PBXGroup;
+			children = (
+				73B0C0162F1A000100A1B2C3 /* NotesMigrationPlanTests.swift */,
+			);
+			path = SchemaTests;
+			sourceTree = "<group>";
+		};
 		73924C5D2CB88F660034D62E /* DataLayer */ = {
 			isa = PBXGroup;
 			children = (
@@ -273,6 +300,7 @@
 				73DFA36C2CB9449900B32204 /* Repository */,
 				7378A6642CB8905F0074A5C4 /* Mapper */,
 				73924C5E2CB88F6D0034D62E /* Entity */,
+				73B0C0182F1A000100A1B2C3 /* Schema */,
 			);
 			path = DataLayer;
 			sourceTree = "<group>";
@@ -526,6 +554,9 @@
 				736022932CBC5D5C002E645C /* CustomBottomNavigationBar.swift in Sources */,
 				7394189D2A820BDA00AC553B /* PreviewNoteContainer.swift in Sources */,
 				733DE6092957BF6900508D9C /* MyNotesApp.swift in Sources */,
+				73B0C0112F1A000100A1B2C3 /* NotesSchemaV1.swift in Sources */,
+				73B0C0132F1A000100A1B2C3 /* NotesMigrationPlan.swift in Sources */,
+				73B0C0152F1A000100A1B2C3 /* NotesStore.swift in Sources */,
 				73B0C00B2F1A000100A1B2C3 /* L10n.swift in Sources */,
 				73B0C00D2F1A000100A1B2C3 /* A11y.swift in Sources */,
 				73B0C0022F1A000100A1B2C3 /* StorageState.swift in Sources */,
@@ -540,6 +571,7 @@
 				737365362E2A880900332472 /* MapperTests.swift in Sources */,
 				73B0C0062F1A000100A1B2C3 /* NoteRepositoryImplTests.swift in Sources */,
 				73B0C0082F1A000100A1B2C3 /* StorageStateTests.swift in Sources */,
+				73B0C0172F1A000100A1B2C3 /* NotesMigrationPlanTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

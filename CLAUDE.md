@@ -75,6 +75,10 @@ New feature: Entity + repository protocol + UseCase in Domain → implementation
 - `ModelContext` is not `Sendable`: background work goes through `@ModelActor`; return only Sendable entities from it.
 - iOS 18+ APIs require `if #available`: `#Unique`, `#Index`, `HistoryDescriptor`, `#Expression`.
 - Any `@Model` change = new `VersionedSchema` + a step in `SchemaMigrationPlan`. Never change a model without a migration.
+  Schemas live in `DataLayer/Schema`. To change a model: add `NotesSchemaV(N+1)` with a copy of the models, change the copy,
+  append it to `NotesMigrationPlan.schemas`, add a `MigrationStage`, point `NotesSchemaCurrent` at it, and add a test
+  that opens a store written with the previous version. Shipped versions are frozen: never edit or delete them.
+- Create containers only via `NotesStore.makeContainer(_:)` (`.inMemory` for previews/tests), never `ModelContainer(for:)` directly.
 - `@Relationship` always with explicit `inverse:` and `deleteRule:`.
 - `#Predicate` is limited on iOS 17 (optionals, enums, nested relationships) — cover with a test on iOS 17.
 - Tests: `ModelConfiguration(isStoredInMemoryOnly: true)`.

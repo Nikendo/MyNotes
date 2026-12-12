@@ -24,9 +24,7 @@ struct StorageStateTests {
   }
 
   @Test func workingStoreProducesReadyState() {
-    let state = StorageState.load(makeContainer: {
-      try ModelContainer(for: NoteData.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
-    })
+    let state = StorageState.load(makeContainer: { try NotesStore.makeContainer(.inMemory) })
 
     guard case .ready = state else {
       Issue.record("Expected .ready, got \(state)")

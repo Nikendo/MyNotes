@@ -8,21 +8,27 @@
 import Foundation
 import SwiftData
 
-@Model
-final class NoteData {
-  @Attribute(.unique)
-  var id: UUID
-  var date: Date
-  var mood: Mood
-  var title: String
-  var message: String
-  
-  init(id: UUID, date: Date, mood: Mood, title: String, message: String) {
-    self.id = id
-    self.date = date
-    self.mood = mood
-    self.title = title
-    self.message = message
+/// The note model of the current schema version. The rest of DataLayer uses only this alias.
+typealias NoteData = NotesSchemaCurrent.NoteData
+
+extension NotesSchemaV1 {
+  /// Frozen: never edit this class. To change the model, add `NotesSchemaV2` with its own `NoteData`.
+  @Model
+  final class NoteData {
+    @Attribute(.unique)
+    var id: UUID
+    var date: Date
+    var mood: Mood
+    var title: String
+    var message: String
+
+    init(id: UUID, date: Date, mood: Mood, title: String, message: String) {
+      self.id = id
+      self.date = date
+      self.mood = mood
+      self.title = title
+      self.message = message
+    }
   }
 }
 

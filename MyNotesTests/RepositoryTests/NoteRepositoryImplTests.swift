@@ -18,10 +18,7 @@ struct NoteRepositoryImplTests {
   private let repository: NoteRepositoryImpl
 
   init() throws {
-    container = try ModelContainer(
-      for: NoteData.self,
-      configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-    )
+    container = try NotesStore.makeContainer(.inMemory)
     repository = NoteRepositoryImpl(modelContext: ModelContext(container))
   }
 

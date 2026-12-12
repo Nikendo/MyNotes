@@ -17,7 +17,7 @@ enum StorageState {
   private static let logger = Logger(subsystem: "com.nikendo.app.MyNotes", category: "Storage")
 
   static func load(
-    makeContainer: () throws -> ModelContainer = { try ModelContainer(for: NoteData.self) }
+    makeContainer: () throws -> ModelContainer = { try NotesStore.makeContainer() }
   ) -> StorageState {
     do {
       let container = try makeContainer()
