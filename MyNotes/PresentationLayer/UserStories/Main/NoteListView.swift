@@ -81,13 +81,14 @@ struct NoteListView: View {
   
   private var notesList: some View {
     ForEach(appSettings.notesOrder == .reversed ? viewModel.notes.reversed() : viewModel.notes, id: \.id) { note in
-      NoteCellView(note: note)
-        .padding(.horizontal)
-        .onTapGesture {
-          viewModel.navigateToExistedNote(note: note)
-        }
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier(A11y.NoteList.noteCellID)
+      Button {
+        viewModel.navigateToExistedNote(note: note)
+      } label: {
+        NoteCellView(note: note)
+      }
+      .buttonStyle(.plain)
+      .padding(.horizontal)
+      .accessibilityIdentifier(A11y.NoteList.noteCellID)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
           Button(
             action: { viewModel.requestDelete(note: note) },

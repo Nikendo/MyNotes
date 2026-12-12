@@ -68,27 +68,39 @@ struct CustomNavigationBar: View {
       label: {
         Image(systemName: "line.3.horizontal")
           .frame(width: buttonSize, height: buttonSize)
+          // The button has a fixed size, so the icon stops growing; Large Content Viewer shows it big on long press.
+          .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
           .background(appSettings.appTheme.primaryContainerColor.opacity(defaultOpacity))
           .clipShape(RoundedRectangle(cornerRadius: buttonRadius))
       }
     )
     .accessibilityLabel(A11y.NoteList.themeMenuLabel)
+    .accessibilityShowsLargeContentViewer {
+      Label { Text(A11y.NoteList.themeMenuLabel) } icon: { Image(systemName: "line.3.horizontal") }
+    }
     .accessibilityIdentifier(A11y.NoteList.themeMenuID)
   }
   
   @ViewBuilder private var searchView: some View {
     HStack {
-      Image(systemName: "magnifyingglass")
-        .frame(width: buttonSize, height: buttonSize)
-        .onTapGesture {
-          withAnimation {
-            isSearchMode.toggle()
-            focusedField = isSearchMode ? .search : nil
-          }
+      Button {
+        withAnimation {
+          isSearchMode.toggle()
+          focusedField = isSearchMode ? .search : nil
         }
-        .accessibilityLabel(A11y.NoteList.searchLabel)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier(A11y.NoteList.searchButtonID)
+      } label: {
+        Image(systemName: "magnifyingglass")
+          .frame(width: buttonSize, height: buttonSize)
+          // The button has a fixed size, so the icon stops growing; Large Content Viewer shows it big on long press.
+          .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+          .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel(A11y.NoteList.searchLabel)
+      .accessibilityShowsLargeContentViewer {
+        Label { Text(A11y.NoteList.searchLabel) } icon: { Image(systemName: "magnifyingglass") }
+      }
+      .accessibilityIdentifier(A11y.NoteList.searchButtonID)
       if isSearchMode {
         TextField("", text: $searchableText)
           .autocorrectionDisabled()
@@ -138,11 +150,16 @@ struct CustomNavigationBar: View {
       label: {
         Image(systemName: "arrow.up.arrow.down")
           .frame(width: buttonSize, height: buttonSize)
+          // The button has a fixed size, so the icon stops growing; Large Content Viewer shows it big on long press.
+          .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
           .background(appSettings.appTheme.primaryContainerColor.opacity(defaultOpacity))
           .clipShape(RoundedRectangle(cornerRadius: buttonRadius))
       }
     )
     .accessibilityLabel(A11y.NoteList.sortMenuLabel)
+    .accessibilityShowsLargeContentViewer {
+      Label { Text(A11y.NoteList.sortMenuLabel) } icon: { Image(systemName: "arrow.up.arrow.down") }
+    }
     .accessibilityIdentifier(A11y.NoteList.sortMenuID)
   }
   

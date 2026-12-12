@@ -11,12 +11,15 @@ struct NoteCellView: View {
   @EnvironmentObject private var appSettings: AppSettings
   let note: Note
 
+  @ScaledMetric(relativeTo: .largeTitle) private var dayFontSize: CGFloat = 48
+  @ScaledMetric(relativeTo: .largeTitle) private var dayMarkHeight: CGFloat = 16
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
   var body: some View {
     contentView
       .padding()
       .background(appSettings.appTheme.primaryContainerColor)
       .cornerRadius(12)
-      .frame(maxHeight: 278)
       .accessibilityElement(children: .combine)
   }
 
@@ -28,36 +31,45 @@ struct NoteCellView: View {
   }
 
   @ViewBuilder private var topSection: some View {
-    HStack {
-      dateView
-      Spacer()
-      moodView
+    // At accessibility text sizes the date takes the whole width, so the mood goes on its own line.
+    if dynamicTypeSize.isAccessibilitySize {
+      VStack(alignment: .leading, spacing: 8) {
+        dateView
+        moodView
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+    } else {
+      HStack(alignment: .top) {
+        dateView
+        Spacer()
+        moodView
+      }
     }
   }
 
   @ViewBuilder private var dateView: some View {
-    let date = Text(
-      note.date.formatted(
-        Date.FormatStyle()
-          .day(.twoDigits)
-      ) + " "
-    )
-      .font(.system(size: 48, weight: .semibold))
-    let month = Text(
-      note.date.formatted(
-        Date.FormatStyle()
-          .month(.wide)
-      )
-    )
-      .font(.system(size: 24, weight: .semibold))
-    ZStack(alignment: .bottomLeading) {
-      Rectangle()
-        .frame(width: 58, height: 16)
-        .foregroundColor(appSettings.appTheme.noteDateRectangleColor)
-        .padding(.bottom, 4)
-      (date + month)
-        .foregroundColor(appSettings.appTheme.onPrimaryContainerColor)
+    let day = Text(note.date.formatted(Date.FormatStyle().day(.twoDigits)))
+      // Scaled with Dynamic Type through @ScaledMetric: no text style is this large.
+      .font(.system(size: dayFontSize, weight: .semibold))
+      .background(alignment: .bottom) {
+        Rectangle()
+          .frame(height: dayMarkHeight)
+          .foregroundColor(appSettings.appTheme.noteDateRectangleColor)
+          .padding(.bottom, 4)
+      }
+    let month = Text(note.date.formatted(Date.FormatStyle().month(.wide)))
+      .font(.title2.weight(.semibold))
+    ViewThatFits(in: .horizontal) {
+      HStack(alignment: .lastTextBaseline, spacing: 8) {
+        day
+        month
+      }
+      VStack(alignment: .leading, spacing: 0) {
+        day
+        month
+      }
     }
+    .foregroundColor(appSettings.appTheme.onPrimaryContainerColor)
   }
 
   @ViewBuilder private var moodView: some View {
@@ -88,6 +100,8 @@ struct NoteCellView: View {
       Text(note.message)
         .font(.subheadline)
         .foregroundColor(appSettings.appTheme.onSecondaryContainerColor)
+        // A preview: the whole note opens on tap. Replaces the old fixed cell height that clipped large text.
+        .lineLimit(5)
     } else {
       EmptyView()
     }
