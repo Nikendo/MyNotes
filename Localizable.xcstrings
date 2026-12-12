@@ -271,6 +271,78 @@
         }
       }
     },
+    "noteList.empty.message" : {
+      "comment" : "Hint shown on the notes list when the user has no notes; + is the new note button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap + to write about your day."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите +, чтобы записать, как прошёл ваш день."
+          }
+        }
+      }
+    },
+    "noteList.empty.title" : {
+      "comment" : "Title shown on the notes list when the user has no notes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Notes Yet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заметок пока нет"
+          }
+        }
+      }
+    },
+    "noteList.noSearchResults.message" : {
+      "comment" : "Shown when no note matches the search. The argument is the text the user searched for",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No notes contain “%@”. Try a different search."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет заметок со словами «%@». Попробуйте изменить запрос."
+          }
+        }
+      }
+    },
+    "noteList.noSearchResults.title" : {
+      "comment" : "Title shown on the notes list when no note matches the search",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Results"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего не найдено"
+          }
+        }
+      }
+    },
     "noteList.searchPlaceholder" : {
       "comment" : "Placeholder of the search field on the notes list",
       "extractionState" : "manual",

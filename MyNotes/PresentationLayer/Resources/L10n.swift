@@ -30,6 +30,28 @@ enum L10n {
       defaultValue: "Cancel",
       comment: "Button that closes the delete confirmation without deleting"
     )
+    static let emptyTitle = LocalizedStringResource(
+      "noteList.empty.title",
+      defaultValue: "No Notes Yet",
+      comment: "Title shown on the notes list when the user has no notes"
+    )
+    static let emptyMessage = LocalizedStringResource(
+      "noteList.empty.message",
+      defaultValue: "Tap + to write about your day.",
+      comment: "Hint shown on the notes list when the user has no notes; + is the new note button"
+    )
+    static let noSearchResultsTitle = LocalizedStringResource(
+      "noteList.noSearchResults.title",
+      defaultValue: "No Results",
+      comment: "Title shown on the notes list when no note matches the search"
+    )
+    static func noSearchResultsMessage(_ query: String) -> LocalizedStringResource {
+      LocalizedStringResource(
+        "noteList.noSearchResults.message",
+        defaultValue: "No notes contain “\(query)”. Try a different search.",
+        comment: "Shown when no note matches the search. The argument is the text the user searched for"
+      )
+    }
     static let searchPlaceholder = LocalizedStringResource(
       "noteList.searchPlaceholder",
       defaultValue: "Searchable note...",

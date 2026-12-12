@@ -52,6 +52,7 @@ enum A11y {
     static let sortMenuID = "noteList.sortMenu"
     static let noteCellID = "noteList.noteCell"
     static let confirmDeleteButtonID = "noteList.confirmDeleteButton"
+    static let emptyStateID = "noteList.emptyState"
   }
 
   enum NoteScreen {

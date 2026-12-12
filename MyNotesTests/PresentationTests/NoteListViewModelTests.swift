@@ -57,8 +57,97 @@ struct NoteListViewModelDeletionTests {
   }
 }
 
+@Suite("NoteListViewModel search")
+struct NoteListViewModelSearchTests {
+  private let titled = Note(id: UUID(), date: .now, mood: .normal, title: "Поход в горы", message: "Видели орла")
+  private let untitled = Note(id: UUID(), date: .now, mood: .happy, title: "", message: "Купить ёлку")
+
+  @Test func emptyQueryMatchesEveryNote() {
+    #expect(NoteListViewModel.notes([titled, untitled], matching: "") == [titled, untitled])
+  }
+
+  @Test func findsTextOfANoteThatHasATitle() {
+    #expect(NoteListViewModel.notes([titled, untitled], matching: "орла") == [titled])
+  }
+
+  @Test func findsTitle() {
+    #expect(NoteListViewModel.notes([titled, untitled], matching: "горы") == [titled])
+  }
+
+  @Test func ignoresCaseAndDiacritics() {
+    #expect(NoteListViewModel.notes([titled, untitled], matching: "ПОХОД") == [titled])
+    #expect(NoteListViewModel.notes([titled, untitled], matching: "елку") == [untitled])
+  }
+
+  @Test func noMatchFindsNothing() {
+    #expect(NoteListViewModel.notes([titled, untitled], matching: "море").isEmpty)
+  }
+}
+
+@MainActor
+@Suite("NoteListViewModel empty state")
+struct NoteListViewModelEmptyStateTests {
+  private let note = Note(id: UUID(), date: .now, mood: .normal, title: "Поход", message: "")
+
+  private func makeViewModel(notes: [Note]) -> NoteListViewModel {
+    NoteListViewModel(
+      model: NoteListModel(fetchAllNotesUseCase: FetchAllNotesUseCaseMock(notes: notes), deleteNoteUseCase: DeleteNoteUseCaseMock()),
+      navigationPath: NavigationPath()
+    )
+  }
+
+  /// The view model delivers notes on the next main queue turn.
+  private func waitForDelivery() async {
+    await withCheckedContinuation { continuation in
+      DispatchQueue.main.async { continuation.resume() }
+    }
+  }
+
+  @Test func showsNothingBeforeNotesArrive() {
+    #expect(makeViewModel(notes: []).emptyState == nil)
+  }
+
+  @Test func noNotesShowsNoNotesState() async {
+    let viewModel = makeViewModel(notes: [])
+    await waitForDelivery()
+
+    #expect(viewModel.emptyState == .noNotes)
+  }
+
+  @Test func notesHideEmptyState() async {
+    let viewModel = makeViewModel(notes: [note])
+    await waitForDelivery()
+
+    #expect(viewModel.emptyState == nil)
+    #expect(viewModel.notes == [note])
+  }
+
+  @Test func searchWithoutMatchesShowsTrimmedQuery() async {
+    let viewModel = makeViewModel(notes: [note])
+    viewModel.searchableText = "  море "
+    await waitForDelivery()
+
+    #expect(viewModel.emptyState == .noSearchResults(query: "море"))
+    #expect(viewModel.notes.isEmpty)
+  }
+
+  @Test func searchWithoutNotesStillShowsNoNotesState() async {
+    let viewModel = makeViewModel(notes: [])
+    viewModel.searchableText = "море"
+    await waitForDelivery()
+
+    #expect(viewModel.emptyState == .noNotes)
+  }
+}
+
 private final class FetchAllNotesUseCaseMock: FetchAllNotesUseCase {
-  var notesPublisher: AnyPublisher<[Note], Never> { Just([]).eraseToAnyPublisher() }
+  private let notes: [Note]
+
+  init(notes: [Note] = []) {
+    self.notes = notes
+  }
+
+  var notesPublisher: AnyPublisher<[Note], Never> { Just(notes).eraseToAnyPublisher() }
 }
 
 private final class DeleteNoteUseCaseMock: DeleteNoteUseCase {

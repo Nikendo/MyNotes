@@ -15,6 +15,14 @@ final class NoteListViewModel: ObservableObject {
     case note(note: Note)
     case newNote
   }
+
+  /// What the list shows instead of notes when there are none to show.
+  enum EmptyState: Equatable {
+    /// The user has no notes at all.
+    case noNotes
+    /// The user has notes, but none matches the search query.
+    case noSearchResults(query: String)
+  }
   
   private let model: NoteListModel
   
@@ -22,6 +30,10 @@ final class NoteListViewModel: ObservableObject {
   @Published var searchableText: String = ""
   @Published var navigationPath: NavigationPath
   @Published private(set) var noteToDelete: Note?
+  /// `nil` while notes are shown, and before the first list of notes arrives (so nothing flashes on launch).
+  @Published private(set) var emptyState: EmptyState?
+
+  private var cancellables: Set<AnyCancellable> = []
 
   init(model: NoteListModel, navigationPath: NavigationPath) {
     self.model = model
@@ -55,11 +67,29 @@ final class NoteListViewModel: ObservableObject {
   }
   
   private func bindInput() {
-    model.notesPublisher.combineLatest($searchableText).compactMap { allNotes, searchableText in
-      guard !searchableText.isEmpty else { return allNotes }
-      return allNotes.filter { !$0.title.lowercased().isEmpty ? $0.title.lowercased().contains(searchableText.lowercased()) : $0.message.lowercased().contains(searchableText.lowercased()) }
-    }
-    .receive(on: DispatchQueue.main)
-    .assign(to: &$notes)
+    model.notesPublisher.combineLatest($searchableText)
+      .map { allNotes, searchableText in
+        let query = searchableText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let notes = Self.notes(allNotes, matching: query)
+        return (notes, Self.emptyState(allNotes: allNotes, shownNotes: notes, query: query))
+      }
+      .receive(on: DispatchQueue.main)
+      .sink { [weak self] notes, emptyState in
+        self?.notes = notes
+        self?.emptyState = emptyState
+      }
+      .store(in: &cancellables)
+  }
+
+  /// Notes whose title or text contains the query, ignoring case and diacritics. An empty query matches every note.
+  nonisolated static func notes(_ notes: [Note], matching query: String) -> [Note] {
+    guard !query.isEmpty else { return notes }
+    return notes.filter { $0.title.localizedStandardContains(query) || $0.message.localizedStandardContains(query) }
+  }
+
+  nonisolated static func emptyState(allNotes: [Note], shownNotes: [Note], query: String) -> EmptyState? {
+    if allNotes.isEmpty { return .noNotes }
+    if shownNotes.isEmpty { return .noSearchResults(query: query) }
+    return nil
   }
 }

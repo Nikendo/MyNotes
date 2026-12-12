@@ -132,6 +132,16 @@ final class AppSettings: ObservableObject {
       }
     }
 
+    /// Text drawn straight on `backgroundColor`. Picked per theme for at least 4.5:1 contrast with it.
+    var onBackgroundColor: Color {
+      switch self {
+      case .spring: SpringColors.onPrimaryContrainer
+      case .summer: SummerColors.onSecondaryContrainer
+      case .autumn: AutumnColors.onSecondaryContrainer
+      case .winter: WinterColors.onPrimaryContrainer
+      }
+    }
+
     var noteDateRectangleColor: Color {
       switch self {
       case .spring: SpringColors.dateBackground

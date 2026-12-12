@@ -22,7 +22,11 @@ struct NoteListView: View {
       List {
         Group {
           contentHeaderView
-          notesList
+          if let emptyState = viewModel.emptyState {
+            emptyStateView(emptyState)
+          } else {
+            notesList
+          }
         }
         .listRowSeparator(.hidden)
         .listRowInsets(EdgeInsets())
@@ -93,6 +97,31 @@ struct NoteListView: View {
           .tint(appSettings.appTheme.backgroundColor)
         }
     }
+  }
+
+  private func emptyStateView(_ emptyState: NoteListViewModel.EmptyState) -> some View {
+    let title: LocalizedStringResource
+    let message: LocalizedStringResource
+    let systemImage: String
+    switch emptyState {
+    case .noNotes:
+      title = L10n.NoteList.emptyTitle
+      message = L10n.NoteList.emptyMessage
+      systemImage = "square.and.pencil"
+    case let .noSearchResults(query):
+      title = L10n.NoteList.noSearchResultsTitle
+      message = L10n.NoteList.noSearchResultsMessage(query)
+      systemImage = "magnifyingglass"
+    }
+    return ContentUnavailableView {
+      Label { Text(title) } icon: { Image(systemName: systemImage) }
+    } description: {
+      Text(message)
+    }
+    .foregroundStyle(appSettings.appTheme.onBackgroundColor)
+    .padding(.horizontal)
+    .accessibilityElement(children: .combine)
+    .accessibilityIdentifier(A11y.NoteList.emptyStateID)
   }
 
   private var isDeleteConfirmationPresented: Binding<Bool> {
