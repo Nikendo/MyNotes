@@ -6,7 +6,7 @@ Built with the Xcode 26 SDK (required for Liquid Glass). Light mode only.
 ## Commands
 
 <!-- Replace <Scheme>, <Project> and simulator names with real ones -->
-- Build: `xcodebuild -project NyNotes.xcodeproj -scheme MyNotes -destination 'platform=iOS Simulator,name=iPhone 17' build`
+- Build: `xcodebuild -project MyNotes.xcodeproj -scheme MyNotes -destination 'platform=iOS Simulator,name=iPhone 17' build`
 - All tests: `xcodebuild test -project MyNotes.xcodeproj -scheme MyNotes -destination 'platform=iOS Simulator,name=iPhone 17'`
 - Single target: add `-only-testing:MyNotes`
 - Fallback check (iOS 17/18): same `test` with `-destination 'platform=iOS Simulator,name=iPhone 15,OS=17.5'`
@@ -85,7 +85,7 @@ New feature: Entity + repository protocol + UseCase in Domain → implementation
 
 ## Swift 6 concurrency
 
-- Strict mode is on. Fix isolation errors properly.
+- Strict mode is on (`SWIFT_VERSION = 6.0`, `SWIFT_APPROACHABLE_CONCURRENCY = YES`: nonisolated async functions run on the caller's actor). Fix isolation errors properly.
 - Forbidden without explicit approval: `@unchecked Sendable`, `nonisolated(unsafe)`, `@preconcurrency import`, `MainActor.assumeIsolated`.
 - async/await instead of callbacks; `Task {}` in a VM only with cancellation (store and cancel it) or via `.task` in the View.
 
