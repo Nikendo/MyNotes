@@ -350,13 +350,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Searchable note..."
+            "value" : "Search"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Искомая заметка"
+            "value" : "Поиск"
           }
         }
       }
@@ -440,13 +440,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Write here..."
+            "value" : "Note text"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Введите здесь"
+            "value" : "Текст заметки"
           }
         }
       }
