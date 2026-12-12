@@ -125,6 +125,31 @@ Core rule: **use system components as much as possible** — on iOS 26 they get 
 - Never convey meaning by color alone. Text contrast ≥ 4.5:1.
 - Screen UI tests include `try app.performAccessibilityAudit()`.
 
+## Localization (L10n) and accessibility keys (A11y)
+
+No string literals for user-facing text or accessibility in Views/ViewModels — use two hand-written enums
+in PresentationLayer. No code generators or third-party libraries (SwiftGen, R.swift, etc.).
+
+- **`L10n`** — every user-facing string (titles, buttons, placeholders, alerts, menus, formatted messages).
+  Case-less `enum` with nested enums per screen/feature; each key is a `static let` `LocalizedStringResource`
+  with a dotted key, an English `defaultValue` and a `comment` for translators:
+  ```swift
+  enum L10n {
+    enum NoteList {
+      static let delete = LocalizedStringResource("noteList.delete", defaultValue: "Delete", comment: "Swipe action that deletes a note")
+    }
+  }
+  ```
+  Use as `Text(L10n.NoteList.delete)`, `Button(L10n.NoteList.delete) { … }`, `String(localized: L10n.NoteList.delete)`.
+  Strings with arguments are `static func` returning `LocalizedStringResource` with interpolation.
+- **`A11y`** — everything for accessibility, same nested-per-screen structure:
+  - labels, hints and values are `LocalizedStringResource` (translated in `Localizable.xcstrings` like `L10n`),
+    e.g. `.accessibilityLabel(Text(A11y.NoteList.addNoteLabel))`;
+  - accessibility identifiers are plain `static let` `String` constants used in `.accessibilityIdentifier(_:)`
+    and in UI tests (never localized); add the file to the UI test target so tests use the same constants.
+- Every new key gets a Russian translation in `Localizable.xcstrings` in the same change; no keys without translation.
+- Don't remove or rename existing keys without updating their usages and translations.
+
 ## Tests
 
 - New unit tests use Swift Testing (`@Test`, `#expect`, `@Suite`). UI tests use XCTest.
