@@ -58,8 +58,9 @@ final class NoteRepositoryImpl: NoteRepository {
     try publishNotes()
   }
 
+  /// Publishes all notes sorted by date, oldest first.
   private func publishNotes() throws {
-    let descriptor = FetchDescriptor<NoteData>()
+    let descriptor = FetchDescriptor<NoteData>(sortBy: [SortDescriptor(\.date, order: .forward)])
     let notes = try modelContext.fetch(descriptor).map { Note(from: $0) }
     notesSubject.send(notes)
   }

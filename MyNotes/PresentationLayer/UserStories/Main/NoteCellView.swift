@@ -9,7 +9,7 @@ import SwiftUI
 
 struct NoteCellView: View {
   @EnvironmentObject private var appSettings: AppSettings
-  @State var note: Note
+  let note: Note
 
   var body: some View {
     contentView
@@ -17,6 +17,7 @@ struct NoteCellView: View {
       .background(appSettings.appTheme.primaryContainerColor)
       .cornerRadius(12)
       .frame(maxHeight: 278)
+      .accessibilityElement(children: .combine)
   }
 
   @ViewBuilder private var contentView: some View {
@@ -61,6 +62,7 @@ struct NoteCellView: View {
 
   @ViewBuilder private var moodView: some View {
     Text(note.mood.rawValue)
+      .accessibilityLabel(A11y.Mood.label(for: note.mood))
   }
 
   @ViewBuilder private var bottomSection: some View {

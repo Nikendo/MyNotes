@@ -62,11 +62,13 @@ struct NoteListView: View {
         .onTapGesture {
           viewModel.navigateToExistedNote(note: note)
         }
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier(A11y.NoteList.noteCellID)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
           Button(
             role: .destructive,
             action: { viewModel.deleteNoteUseCase(note: note) },
-            label: { Label("Delete", systemImage: "trash") }
+            label: { Label(L10n.NoteList.delete, systemImage: "trash") }
           )
           .tint(appSettings.appTheme.backgroundColor)
         }

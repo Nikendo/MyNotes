@@ -72,6 +72,8 @@ struct CustomNavigationBar: View {
           .clipShape(RoundedRectangle(cornerRadius: buttonRadius))
       }
     )
+    .accessibilityLabel(A11y.NoteList.themeMenuLabel)
+    .accessibilityIdentifier(A11y.NoteList.themeMenuID)
   }
   
   @ViewBuilder private var searchView: some View {
@@ -84,11 +86,16 @@ struct CustomNavigationBar: View {
             focusedField = isSearchMode ? .search : nil
           }
         }
+        .accessibilityLabel(A11y.NoteList.searchLabel)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier(A11y.NoteList.searchButtonID)
       if isSearchMode {
         TextField("", text: $searchableText)
           .autocorrectionDisabled()
           .textInputAutocapitalization(.never)
           .focused($focusedField, equals: Field.search)
+          .accessibilityLabel(A11y.NoteList.searchFieldLabel)
+          .accessibilityIdentifier(A11y.NoteList.searchFieldID)
           .showClearButton($searchableText)
           .onSubmit {
             focusedField = nil
@@ -96,7 +103,8 @@ struct CustomNavigationBar: View {
           .background {
             if searchableText.isEmpty {
               HStack {
-                Text("Searchable note...").opacity(0.4)
+                Text(L10n.NoteList.searchPlaceholder).opacity(0.4)
+                  .accessibilityHidden(true)
                 Spacer()
               }
             }
@@ -112,7 +120,7 @@ struct CustomNavigationBar: View {
       content: {
         Button(action: { appSettings.notesOrder = .reversed }) {
           HStack {
-            Text("First newest")
+            Text(L10n.NoteList.sortNewestFirst)
             if appSettings.notesOrder == .reversed {
               Image(systemName: "checkmark")
             }
@@ -120,7 +128,7 @@ struct CustomNavigationBar: View {
         }
         Button(action: { appSettings.notesOrder = .forwarded }) {
           HStack {
-            Text("First oldest")
+            Text(L10n.NoteList.sortOldestFirst)
             if appSettings.notesOrder == .forwarded {
               Image(systemName: "checkmark")
             }
@@ -134,6 +142,8 @@ struct CustomNavigationBar: View {
           .clipShape(RoundedRectangle(cornerRadius: buttonRadius))
       }
     )
+    .accessibilityLabel(A11y.NoteList.sortMenuLabel)
+    .accessibilityIdentifier(A11y.NoteList.sortMenuID)
   }
   
   @ViewBuilder

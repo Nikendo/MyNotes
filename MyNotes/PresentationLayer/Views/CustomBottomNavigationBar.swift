@@ -27,5 +27,7 @@ struct CustomBottomNavigationBar: View {
         .foregroundStyle(appSettings.appTheme.backgroundColor)
         .cornerRadius(28)
     }
+    .accessibilityLabel(A11y.NoteList.addNoteLabel)
+    .accessibilityIdentifier(A11y.NoteList.addNoteButtonID)
   }
 }

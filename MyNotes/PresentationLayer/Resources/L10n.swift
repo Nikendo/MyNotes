@@ -1,0 +1,87 @@
+//
+//  L10n.swift
+//  MyNotes
+//
+//  Created by Nikita Shmatov on 12.12.2026.
+//
+
+import Foundation
+
+/// User-facing strings. Translations live in `Localizable.xcstrings`.
+enum L10n {
+  enum NoteList {
+    static let delete = LocalizedStringResource(
+      "noteList.delete",
+      defaultValue: "Delete",
+      comment: "Swipe action that deletes a note"
+    )
+    static let searchPlaceholder = LocalizedStringResource(
+      "noteList.searchPlaceholder",
+      defaultValue: "Searchable note...",
+      comment: "Placeholder of the search field on the notes list"
+    )
+    static let sortNewestFirst = LocalizedStringResource(
+      "noteList.sortNewestFirst",
+      defaultValue: "First newest",
+      comment: "Sort menu option: newest notes on top"
+    )
+    static let sortOldestFirst = LocalizedStringResource(
+      "noteList.sortOldestFirst",
+      defaultValue: "First oldest",
+      comment: "Sort menu option: oldest notes on top"
+    )
+  }
+
+  enum Theme {
+    static let spring = LocalizedStringResource("theme.spring", defaultValue: "Spring", comment: "App theme name")
+    static let summer = LocalizedStringResource("theme.summer", defaultValue: "Summer", comment: "App theme name")
+    static let autumn = LocalizedStringResource("theme.autumn", defaultValue: "Autumn", comment: "App theme name")
+    static let winter = LocalizedStringResource("theme.winter", defaultValue: "Winter", comment: "App theme name")
+  }
+
+  enum NoteScreen {
+    static let close = LocalizedStringResource(
+      "noteScreen.close",
+      defaultValue: "Close",
+      comment: "Button that closes the note screen"
+    )
+    static let edit = LocalizedStringResource(
+      "noteScreen.edit",
+      defaultValue: "Edit",
+      comment: "Button that switches the note to edit mode"
+    )
+    static let save = LocalizedStringResource(
+      "noteScreen.save",
+      defaultValue: "Save",
+      comment: "Button that saves the note"
+    )
+    static let titlePlaceholder = LocalizedStringResource(
+      "noteScreen.titlePlaceholder",
+      defaultValue: "Title",
+      comment: "Placeholder of the note title field"
+    )
+    static let messagePlaceholder = LocalizedStringResource(
+      "noteScreen.messagePlaceholder",
+      defaultValue: "Write here...",
+      comment: "Placeholder of the note text field"
+    )
+  }
+
+  enum StorageError {
+    static let title = LocalizedStringResource(
+      "storageError.title",
+      defaultValue: "Unable to open notes",
+      comment: "Title of the screen shown when the notes store cannot be opened"
+    )
+    static let message = LocalizedStringResource(
+      "storageError.message",
+      defaultValue: "Your notes could not be loaded. Make sure there is free space on your iPhone and try again.",
+      comment: "Explanation on the storage error screen"
+    )
+    static let retry = LocalizedStringResource(
+      "storageError.retry",
+      defaultValue: "Try Again",
+      comment: "Button that retries opening the notes store"
+    )
+  }
+}

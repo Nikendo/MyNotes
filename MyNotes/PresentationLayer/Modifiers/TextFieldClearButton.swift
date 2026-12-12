@@ -17,9 +17,11 @@ struct TextFieldClearButton: ViewModifier {
         HStack {
           if !text.isEmpty {
             Spacer()
-            Button("", systemImage: "xmark.circle.fill") {
+            Button(A11y.Common.clearTextLabel, systemImage: "xmark.circle.fill") {
               text = ""
             }
+            .labelStyle(.iconOnly)
+            .accessibilityIdentifier(A11y.Common.clearTextButtonID)
           }
         }
       }

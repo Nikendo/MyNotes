@@ -64,21 +64,23 @@ private extension NoteScreenView {
 
   var headerView: some View {
     HStack {
-      Button("Close", systemImage: SystemIcons.close.name, action: viewModel.cancel)
+      Button(L10n.NoteScreen.close, systemImage: SystemIcons.close.name, action: viewModel.cancel)
         .foregroundStyle(appSettings.appTheme.onPrimaryContainerColor)
         .labelStyle(.iconOnly)
         .padding()
+        .accessibilityIdentifier(A11y.NoteScreen.closeButtonID)
       
       Spacer()
       
       Button(
-        viewModel.noteViewState == .preview ? "Edit" : "Save",
+        viewModel.noteViewState == .preview ? L10n.NoteScreen.edit : L10n.NoteScreen.save,
         systemImage: viewModel.noteViewState == .preview ? SystemIcons.edit.name : SystemIcons.accept.name,
         action: viewModel.noteViewState == .preview ? viewModel.switchToEditMode : viewModel.save      )
       .foregroundStyle(appSettings.appTheme.onPrimaryContainerColor.opacity(viewModel.canSave ? 1.0 : 0.6))
       .labelStyle(.titleAndIcon)
       .padding()
       .disabled(!viewModel.canSave)
+      .accessibilityIdentifier(A11y.NoteScreen.editOrSaveButtonID)
     }
   }
 
@@ -102,6 +104,8 @@ private extension NoteScreenView {
     .padding()
     .tint(appSettings.appTheme.onPrimaryContainerColor)
     .disabled(viewModel.noteViewState == .preview)
+    .accessibilityLabel(A11y.NoteScreen.dateLabel)
+    .accessibilityIdentifier(A11y.NoteScreen.datePickerID)
   }
 
   var moodPickerView: some View {
@@ -111,6 +115,7 @@ private extension NoteScreenView {
         ForEach(Mood.allCases, id: \.self) {
           Text($0.rawValue)
             .font(.system(size: 20))
+            .accessibilityLabel(A11y.Mood.label(for: $0))
         }
       },
       label: {
@@ -125,6 +130,9 @@ private extension NoteScreenView {
     )
     .accentColor(appSettings.appTheme.onPrimaryContainerColor)
     .disabled(viewModel.noteViewState == .preview)
+    .accessibilityLabel(A11y.NoteScreen.moodLabel)
+    .accessibilityValue(A11y.Mood.label(for: viewModel.mood))
+    .accessibilityIdentifier(A11y.NoteScreen.moodPickerID)
   }
 
   var textsView: some View {
@@ -137,7 +145,7 @@ private extension NoteScreenView {
   }
 
   var titleView: some View {
-    TextField("Title", text: $viewModel.title, axis: .vertical)
+    TextField(L10n.NoteScreen.titlePlaceholder, text: $viewModel.title, axis: .vertical)
       .font(.title)
       .fontWeight(.semibold)
       .foregroundStyle(appSettings.appTheme.onPrimaryContainerColor)
@@ -146,10 +154,11 @@ private extension NoteScreenView {
       .disabled(viewModel.noteViewState == .preview)
       .padding(.top, 8)
       .padding(.leading, 4)
+      .accessibilityIdentifier(A11y.NoteScreen.titleFieldID)
   }
 
   var messageView: some View {
-    TextField("Write here...", text: $viewModel.message, axis: .vertical)
+    TextField(L10n.NoteScreen.messagePlaceholder, text: $viewModel.message, axis: .vertical)
       .font(.body)
       .fontWeight(.semibold)
       .foregroundStyle(appSettings.appTheme.onSecondaryContainerColor)
@@ -157,6 +166,7 @@ private extension NoteScreenView {
       .disabled(viewModel.noteViewState == .preview)
       .padding(.top, 8)
       .padding(.leading, 4)
+      .accessibilityIdentifier(A11y.NoteScreen.messageFieldID)
   }
 }
 
