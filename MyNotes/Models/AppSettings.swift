@@ -8,6 +8,7 @@
 import Combine
 import SwiftUI
 
+@MainActor
 final class AppSettings: ObservableObject {
   @Published var notesOrder: NotesOrder
   @Published var appTheme: AppTheme

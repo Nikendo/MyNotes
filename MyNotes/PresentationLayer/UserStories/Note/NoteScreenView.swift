@@ -91,7 +91,13 @@ private extension NoteScreenView {
     Button(
       viewModel.noteViewState == .preview ? L10n.NoteScreen.edit : L10n.NoteScreen.save,
       systemImage: viewModel.noteViewState == .preview ? SystemIcons.edit.name : SystemIcons.accept.name,
-      action: viewModel.noteViewState == .preview ? viewModel.switchToEditMode : viewModel.save
+      action: {
+        if viewModel.noteViewState == .preview {
+          viewModel.switchToEditMode()
+        } else {
+          viewModel.save()
+        }
+      }
     )
     .foregroundStyle(appSettings.appTheme.onPrimaryContainerColor.opacity(viewModel.canSave ? 1.0 : 0.6))
     .padding()

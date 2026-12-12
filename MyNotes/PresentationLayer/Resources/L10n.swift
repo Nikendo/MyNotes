@@ -54,7 +54,7 @@ enum L10n {
     }
     static let searchPlaceholder = LocalizedStringResource(
       "noteList.searchPlaceholder",
-      defaultValue: "Searchable note...",
+      defaultValue: "Search",
       comment: "Placeholder of the search field on the notes list"
     )
     static let sortNewestFirst = LocalizedStringResource(
@@ -99,7 +99,7 @@ enum L10n {
     )
     static let messagePlaceholder = LocalizedStringResource(
       "noteScreen.messagePlaceholder",
-      defaultValue: "Write here...",
+      defaultValue: "Note text",
       comment: "Placeholder of the note text field"
     )
   }
