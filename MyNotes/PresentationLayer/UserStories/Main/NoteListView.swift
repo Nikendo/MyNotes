@@ -63,11 +63,14 @@ struct NoteListView: View {
       } message: { _ in
         Text(L10n.NoteList.deleteConfirmationMessage)
       }
-      .background(appSettings.appTheme.backgroundColor)
-      .ignoresSafeArea(.container)
-      .customNavigationBar(searchableText: $viewModel.searchableText)
-      .customBottomNavigationbar {
-        viewModel.navigateToNewNote()
+      .themedScreenBackground(appSettings.appTheme.backgroundColor)
+      .noteListTopBar(appTheme: $appSettings.appTheme, notesOrder: $appSettings.notesOrder)
+      .searchable(
+        text: $viewModel.searchableText,
+        prompt: Text(L10n.NoteList.searchPlaceholder),
+        primaryActionTint: appSettings.appTheme.newNoteButtonBackgroundColor
+      ) {
+        NewNoteButton { viewModel.navigateToNewNote() }
       }
     }
     .hideKeyboardOnTap()

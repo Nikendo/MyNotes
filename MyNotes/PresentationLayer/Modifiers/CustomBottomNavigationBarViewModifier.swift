@@ -7,19 +7,54 @@
 
 import SwiftUI
 
-struct CustomBottomNavigationBarViewModifier: ViewModifier {
-  var action: () -> Void
-  
+struct SearchableWithPrimaryActionModifier<PrimaryAction: View>: ViewModifier {
+  @Binding var text: String
+  let prompt: Text
+  let primaryActionTint: Color
+  let primaryAction: PrimaryAction
+
   func body(content: Content) -> some View {
-    content
-      .overlay(alignment: .bottom) {
-        CustomBottomNavigationBar(action: action)
+    if #available(iOS 26.0, *) {
+      content
+        .searchable(text: $text, prompt: prompt)
+        .toolbar {
+          DefaultToolbarItem(kind: .search, placement: .bottomBar)
+          ToolbarSpacer(.fixed, placement: .bottomBar)
+          ToolbarItem(placement: .bottomBar) {
+            primaryAction
+              .buttonStyle(.glassProminent)
+              .tint(primaryActionTint)
+          }
+        }
+    } else {
+      content
+        .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always), prompt: prompt)
+        .toolbar {
+          ToolbarItemGroup(placement: .bottomBar) {
+            Spacer()
+            primaryAction
+              .buttonStyle(.borderedProminent)
+              .tint(primaryActionTint)
+          }
+        }
     }
   }
 }
 
 extension View {
-  func customBottomNavigationbar(action: @escaping () -> Void) -> some View {
-    modifier(CustomBottomNavigationBarViewModifier(action: action))
+  func searchable(
+    text: Binding<String>,
+    prompt: Text,
+    primaryActionTint: Color,
+    @ViewBuilder primaryAction: () -> some View
+  ) -> some View {
+    modifier(
+      SearchableWithPrimaryActionModifier(
+        text: text,
+        prompt: prompt,
+        primaryActionTint: primaryActionTint,
+        primaryAction: primaryAction()
+      )
+    )
   }
 }

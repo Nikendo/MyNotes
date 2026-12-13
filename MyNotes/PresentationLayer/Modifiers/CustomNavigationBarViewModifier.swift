@@ -7,19 +7,31 @@
 
 import SwiftUI
 
-struct CustomNavigationBarViewModifier: ViewModifier {
-  @Binding var searchableText: String
-  
+struct ThemedScreenBackgroundModifier: ViewModifier {
+  let color: Color
+
   func body(content: Content) -> some View {
-    content
-      .overlay(alignment: .top) {
-        CustomNavigationBar(searchableText: $searchableText)
-      }
+    if #available(iOS 26.0, *) {
+      content
+        .background(color)
+        .ignoresSafeArea(.container)
+    } else {
+      content.background(color, ignoresSafeAreaEdges: .bottom)
+    }
   }
 }
 
 extension View {
-  func customNavigationBar(searchableText: Binding<String>) -> some View {
-    modifier(CustomNavigationBarViewModifier(searchableText: searchableText))
+  func noteListTopBar(
+    appTheme: Binding<AppSettings.AppTheme>,
+    notesOrder: Binding<AppSettings.NotesOrder>
+  ) -> some View {
+    toolbar {
+      NoteListTopBar(appTheme: appTheme, notesOrder: notesOrder)
+    }
+  }
+
+  func themedScreenBackground(_ color: Color) -> some View {
+    modifier(ThemedScreenBackgroundModifier(color: color))
   }
 }
