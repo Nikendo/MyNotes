@@ -25,7 +25,20 @@ enum A11y {
       defaultValue: "Sort order",
       comment: "VoiceOver label of the menu that selects the notes order"
     )
+    static let clearSearchLabel = LocalizedStringResource(
+      "a11y.noteList.clearSearch",
+      defaultValue: "Clear text",
+      comment: "VoiceOver label of the button that clears the search field"
+    )
+    static let closeSearchLabel = LocalizedStringResource(
+      "a11y.noteList.closeSearch",
+      defaultValue: "Close search",
+      comment: "VoiceOver label of the button that clears the search and closes the keyboard"
+    )
 
+    static let searchFieldID = "noteList.searchField"
+    static let clearSearchButtonID = "noteList.clearSearchButton"
+    static let closeSearchButtonID = "noteList.closeSearchButton"
     static let addNoteButtonID = "noteList.addNoteButton"
     static let themeMenuID = "noteList.themeMenu"
     static let sortMenuID = "noteList.sortMenu"

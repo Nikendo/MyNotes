@@ -73,6 +73,42 @@
         }
       }
     },
+    "a11y.noteList.clearSearch" : {
+      "comment" : "VoiceOver label of the button that clears the search field",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear text"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить текст"
+          }
+        }
+      }
+    },
+    "a11y.noteList.closeSearch" : {
+      "comment" : "VoiceOver label of the button that clears the search and closes the keyboard",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close search"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть поиск"
+          }
+        }
+      }
+    },
     "a11y.noteList.sortMenu" : {
       "comment" : "VoiceOver label of the menu that selects the notes order",
       "extractionState" : "manual",

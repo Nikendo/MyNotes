@@ -16,7 +16,19 @@ struct ThemedScreenBackgroundModifier: ViewModifier {
         .background(color)
         .ignoresSafeArea(.container, edges: .top)
     } else {
-      content.background(color, ignoresSafeAreaEdges: .bottom)
+      content
+        .background(color)
+        .ignoresSafeArea(.container, edges: .top)
+        .overlay(alignment: .top) {
+          Color.clear
+            .frame(height: 0)
+            .background(alignment: .bottom) {
+              LinearGradient(colors: [color.opacity(0.9), color.opacity(0.6), color.opacity(0)], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea(.container, edges: .top)
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
     }
   }
 }

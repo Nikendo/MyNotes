@@ -29,8 +29,13 @@ struct NoteListTopBar: ToolbarContent {
       }
       .pickerStyle(.inline)
     } label: {
-      Label(A11y.NoteList.themeMenuLabel, systemImage: "line.3.horizontal")
+      Label {
+        Text(A11y.NoteList.themeMenuLabel)
+      } icon: {
+        Image(topBarSymbol: "line.3.horizontal")
+      }
     }
+    .floatingTopBarItem(tint: appTheme.primaryContainerColor)
     .tint(.primary)
     .accessibilityIdentifier(A11y.NoteList.themeMenuID)
   }
@@ -43,10 +48,37 @@ struct NoteListTopBar: ToolbarContent {
       }
       .pickerStyle(.inline)
     } label: {
-      Label(A11y.NoteList.sortMenuLabel, systemImage: "arrow.up.arrow.down")
+      Label {
+        Text(A11y.NoteList.sortMenuLabel)
+      } icon: {
+        Image(topBarSymbol: "arrow.up.arrow.down")
+      }
     }
+    .floatingTopBarItem(tint: appTheme.primaryContainerColor)
     .tint(.primary)
     .accessibilityIdentifier(A11y.NoteList.sortMenuID)
+  }
+}
+
+private extension Image {
+  init(topBarSymbol name: String) {
+    let configuration = UIImage.SymbolConfiguration(textStyle: .body, scale: .medium)
+    if #available(iOS 26.0, *), let symbol = UIImage(systemName: name, withConfiguration: configuration) {
+      self.init(uiImage: symbol)
+    } else {
+      self.init(systemName: name)
+    }
+  }
+}
+
+private extension View {
+  @ViewBuilder func floatingTopBarItem(tint: Color) -> some View {
+    if #available(iOS 26.0, *) {
+      self
+    } else {
+      menuStyle(.button)
+        .buttonStyle(FloatingCircleButtonStyle(size: 44, tint: tint, font: .body))
+    }
   }
 }
 

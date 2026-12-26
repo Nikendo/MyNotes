@@ -72,7 +72,9 @@ struct NoteListView: View {
       .searchable(
         text: $viewModel.searchableText,
         prompt: Text(L10n.NoteList.searchPlaceholder),
-        primaryActionTint: appSettings.appTheme.newNoteButtonBackgroundColor
+        primaryActionTint: appSettings.appTheme.newNoteButtonBackgroundColor,
+        backgroundColor: appSettings.appTheme.backgroundColor,
+        glassTint: appSettings.appTheme.primaryContainerColor
       ) {
         NewNoteButton(foregroundColor: appSettings.appTheme.newNoteButtonForegroundColor) {
           viewModel.navigateToNewNote()
