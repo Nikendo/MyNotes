@@ -78,10 +78,9 @@ private extension NoteScreenView {
         .labelStyle(.iconOnly)
         .padding()
         .accessibilityIdentifier(A11y.NoteScreen.closeButtonID)
-        .confirmationDialog(
+        .alert(
           Text(L10n.NoteScreen.discardConfirmationTitle),
-          isPresented: $viewModel.isDiscardConfirmationPresented,
-          titleVisibility: .visible
+          isPresented: $viewModel.isDiscardConfirmationPresented
         ) {
           Button(role: .destructive, action: viewModel.discardChanges) {
             Text(L10n.NoteScreen.discard)

@@ -43,10 +43,9 @@ struct NoteListView: View {
       .listStyle(.inset)
       .scrollContentBackground(.hidden)
       .listRowSpacing(16)
-      .confirmationDialog(
+      .alert(
         Text(L10n.NoteList.deleteConfirmationTitle),
         isPresented: isDeleteConfirmationPresented,
-        titleVisibility: .visible,
         presenting: viewModel.noteToDelete
       ) { note in
         Button(role: .destructive) {
@@ -108,12 +107,38 @@ struct NoteListView: View {
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
           Button(
             action: { viewModel.requestDelete(note: note) },
-            label: { Label(L10n.NoteList.delete, systemImage: "trash") }
+            label: { Label { Text(L10n.NoteList.delete) } icon: { deleteIcon } }
           )
           .labelStyle(.iconOnly)
-          .tint(appSettings.appTheme.accentColor)
+          .tint(deleteTint)
         }
     }
+  }
+
+  private var deleteIcon: Image {
+    if #available(iOS 26.0, *) {
+      Image(systemName: "trash")
+    } else {
+      Image(uiImage: Self.roundDeleteIcon)
+    }
+  }
+
+  private static let roundDeleteIcon: UIImage = {
+    let bounds = CGRect(x: 0, y: 0, width: 50, height: 50)
+    let configuration = UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)
+    let symbol = UIImage(systemName: "trash.fill", withConfiguration: configuration)?
+      .withTintColor(.white, renderingMode: .alwaysOriginal)
+    return UIGraphicsImageRenderer(bounds: bounds).image { _ in
+      UIColor.systemRed.setFill()
+      UIBezierPath(ovalIn: bounds).fill()
+      guard let symbol else { return }
+      symbol.draw(at: CGPoint(x: bounds.midX - symbol.size.width / 2, y: bounds.midY - symbol.size.height / 2))
+    }
+    .withRenderingMode(.alwaysOriginal)
+  }()
+
+  private var deleteTint: Color {
+    if #available(iOS 26.0, *) { .red } else { .clear }
   }
 
   private func yearSeparator(_ date: Date) -> some View {
