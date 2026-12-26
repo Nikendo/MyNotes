@@ -14,7 +14,7 @@ struct ThemedScreenBackgroundModifier: ViewModifier {
     if #available(iOS 26.0, *) {
       content
         .background(color)
-        .ignoresSafeArea(.container)
+        .ignoresSafeArea(.container, edges: .top)
     } else {
       content.background(color, ignoresSafeAreaEdges: .bottom)
     }

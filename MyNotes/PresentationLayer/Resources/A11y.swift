@@ -47,6 +47,7 @@ enum A11y {
     )
 
     static let closeButtonID = "noteScreen.closeButton"
+    static let confirmDiscardButtonID = "noteScreen.confirmDiscardButton"
     static let editOrSaveButtonID = "noteScreen.editOrSaveButton"
     static let datePickerID = "noteScreen.datePicker"
     static let moodPickerID = "noteScreen.moodPicker"

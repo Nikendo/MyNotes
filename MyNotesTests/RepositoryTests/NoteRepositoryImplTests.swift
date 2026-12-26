@@ -81,4 +81,34 @@ struct NoteRepositoryImplTests {
 
     #expect(publishedNotes() == [kept])
   }
+
+  @Test(arguments: [true, false])
+  func repeatingFailedOperationFailsAgain(isDeletion: Bool) async throws {
+    let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let url = directory.appending(path: "notes.store")
+    let existing = note(daysAgo: 1, title: "Existing")
+    do {
+      let container = try NotesStore.makeContainer(.file(url))
+      try await NoteRepositoryImpl(modelContext: ModelContext(container)).save(note: existing)
+    }
+
+    let schema = Schema(versionedSchema: NotesSchemaCurrent.self)
+    let readOnlyContainer = try ModelContainer(
+      for: schema,
+      configurations: ModelConfiguration(schema: schema, url: url, allowsSave: false)
+    )
+    let repository = NoteRepositoryImpl(modelContext: ModelContext(readOnlyContainer))
+    let new = note(daysAgo: 0, title: "New")
+    for _ in 1...2 {
+      await #expect(throws: (any Error).self) {
+        if isDeletion {
+          try await repository.delete(note: existing)
+        } else {
+          try await repository.save(note: new)
+        }
+      }
+    }
+  }
 }

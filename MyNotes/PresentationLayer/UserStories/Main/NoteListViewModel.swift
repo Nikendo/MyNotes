@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Combine
+import os
 
 @MainActor
 final class NoteListViewModel: ObservableObject {
@@ -25,11 +26,13 @@ final class NoteListViewModel: ObservableObject {
   }
   
   private let model: NoteListModel
+  private let logger = Logger(subsystem: "com.nikendo.app.MyNotes", category: "NoteList")
   
   @Published var notes: [Note] = []
   @Published var searchableText: String = ""
   @Published var navigationPath: NavigationPath
   @Published private(set) var noteToDelete: Note?
+  @Published var isDeleteErrorPresented: Bool = false
   /// `nil` while notes are shown, and before the first list of notes arrives (so nothing flashes on launch).
   @Published private(set) var emptyState: EmptyState?
 
@@ -54,7 +57,8 @@ final class NoteListViewModel: ObservableObject {
     do {
       try await model.deleteNoteUseCase(note: note)
     } catch {
-      print(error.localizedDescription)
+      logger.error("Failed to delete the note: \(error.localizedDescription, privacy: .public)")
+      isDeleteErrorPresented = true
     }
   }
   

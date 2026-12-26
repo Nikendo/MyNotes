@@ -63,6 +63,10 @@ struct NoteListView: View {
       } message: { _ in
         Text(L10n.NoteList.deleteConfirmationMessage)
       }
+      .alert(Text(L10n.NoteList.deleteErrorTitle), isPresented: $viewModel.isDeleteErrorPresented) {
+      } message: {
+        Text(L10n.NoteList.deleteErrorMessage)
+      }
       .themedScreenBackground(appSettings.appTheme.backgroundColor)
       .noteListTopBar(appTheme: $appSettings.appTheme, notesOrder: $appSettings.notesOrder)
       .searchable(
@@ -70,7 +74,9 @@ struct NoteListView: View {
         prompt: Text(L10n.NoteList.searchPlaceholder),
         primaryActionTint: appSettings.appTheme.newNoteButtonBackgroundColor
       ) {
-        NewNoteButton { viewModel.navigateToNewNote() }
+        NewNoteButton(foregroundColor: appSettings.appTheme.newNoteButtonForegroundColor) {
+          viewModel.navigateToNewNote()
+        }
       }
     }
     .hideKeyboardOnTap()
@@ -98,7 +104,7 @@ struct NoteListView: View {
             label: { Label(L10n.NoteList.delete, systemImage: "trash") }
           )
           .labelStyle(.iconOnly)
-          .tint(appSettings.appTheme.backgroundColor)
+          .tint(appSettings.appTheme.accentColor)
         }
     }
   }

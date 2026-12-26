@@ -48,12 +48,19 @@ struct NoteListViewModelDeletionTests {
     #expect(deleteUseCase.deletedNotes == [note])
   }
 
+  @Test func successfulDeletionShowsNoError() async {
+    await viewModel.confirmDelete(note: note)
+
+    #expect(!viewModel.isDeleteErrorPresented)
+  }
+
   @Test func failedDeletionStillClosesConfirmation() async {
     deleteUseCase.error = DeleteNoteUseCaseMock.Failure()
     viewModel.requestDelete(note: note)
     await viewModel.confirmDelete(note: note)
 
     #expect(viewModel.noteToDelete == nil)
+    #expect(viewModel.isDeleteErrorPresented)
   }
 }
 
@@ -137,6 +144,112 @@ struct NoteListViewModelEmptyStateTests {
     await waitForDelivery()
 
     #expect(viewModel.emptyState == .noNotes)
+  }
+}
+
+@MainActor
+@Suite("NoteScreenViewModel closing")
+struct NoteScreenViewModelClosingTests {
+  private let saveUseCase = SaveNoteUseCaseMock()
+  private let note = Note(id: UUID(), date: .now, mood: .normal, title: "Note", message: "Text")
+
+  private func makeNewNote() -> NoteScreenViewModel {
+    makeViewModel(note: Note(id: UUID(), date: .now, mood: .normal, title: "", message: ""), isPreview: false)
+  }
+
+  private func makeViewModel(note: Note, isPreview: Bool) -> NoteScreenViewModel {
+    let viewModel = NoteScreenViewModel(
+      model: NoteScreenModel(saveNoteUseCase: saveUseCase),
+      note: note,
+      isPreview: isPreview
+    )
+    viewModel.bindInput()
+    return viewModel
+  }
+
+  @Test func emptyNewNoteClosesImmediately() {
+    let viewModel = makeNewNote()
+    viewModel.cancel()
+
+    #expect(viewModel.destination == .cancel)
+    #expect(!viewModel.isDiscardConfirmationPresented)
+  }
+
+  @Test func newNoteWithTextAsksForConfirmation() {
+    let viewModel = makeNewNote()
+    viewModel.message = "Text"
+    viewModel.cancel()
+
+    #expect(viewModel.destination == .none)
+    #expect(viewModel.isDiscardConfirmationPresented)
+  }
+
+  @Test func previewClosesImmediately() {
+    let viewModel = makeViewModel(note: note, isPreview: true)
+    viewModel.cancel()
+
+    #expect(viewModel.destination == .cancel)
+  }
+
+  @Test func editingWithoutChangesClosesImmediately() {
+    let viewModel = makeViewModel(note: note, isPreview: true)
+    viewModel.switchToEditMode()
+    viewModel.cancel()
+
+    #expect(viewModel.destination == .cancel)
+  }
+
+  @Test func changedMoodAsksForConfirmation() {
+    let viewModel = makeViewModel(note: note, isPreview: true)
+    viewModel.switchToEditMode()
+    viewModel.mood = .happy
+    viewModel.cancel()
+
+    #expect(viewModel.destination == .none)
+    #expect(viewModel.isDiscardConfirmationPresented)
+  }
+
+  @Test func discardingClosesWithoutSaving() {
+    let viewModel = makeNewNote()
+    viewModel.title = "Title"
+    viewModel.cancel()
+    viewModel.discardChanges()
+
+    #expect(viewModel.destination == .cancel)
+    #expect(!viewModel.isDiscardConfirmationPresented)
+    #expect(saveUseCase.savedNotes.isEmpty)
+  }
+
+  @Test func failedSaveStillAsksForConfirmation() async {
+    saveUseCase.error = SaveNoteUseCaseMock.Failure()
+    let viewModel = makeViewModel(note: note, isPreview: true)
+    viewModel.switchToEditMode()
+    viewModel.title = "New title"
+    await withCheckedContinuation { continuation in
+      saveUseCase.onExecute = { continuation.resume() }
+      viewModel.save()
+    }
+    await Task.yield()
+
+    #expect(viewModel.isSaveErrorPresented)
+    viewModel.cancel()
+
+    #expect(viewModel.destination == .none)
+    #expect(viewModel.isDiscardConfirmationPresented)
+  }
+}
+
+private final class SaveNoteUseCaseMock: SaveNoteUseCase {
+  struct Failure: Error {}
+
+  var error: Error?
+  var onExecute: (() -> Void)?
+  private(set) var savedNotes: [Note] = []
+
+  func execute(note: Note) async throws {
+    onExecute?()
+    if let error { throw error }
+    savedNotes.append(note)
   }
 }
 
