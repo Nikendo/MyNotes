@@ -1,5 +1,5 @@
 //
-//  CustomNavigationBar.swift
+//  NoteListTopBar.swift
 //  MyNotes
 //
 //  Created by Shmatov Nikita on 25.12.2022.
@@ -47,5 +47,16 @@ struct NoteListTopBar: ToolbarContent {
     }
     .tint(.primary)
     .accessibilityIdentifier(A11y.NoteList.sortMenuID)
+  }
+}
+
+extension View {
+  func noteListTopBar(
+    appTheme: Binding<AppSettings.AppTheme>,
+    notesOrder: Binding<AppSettings.NotesOrder>
+  ) -> some View {
+    toolbar {
+      NoteListTopBar(appTheme: appTheme, notesOrder: notesOrder)
+    }
   }
 }

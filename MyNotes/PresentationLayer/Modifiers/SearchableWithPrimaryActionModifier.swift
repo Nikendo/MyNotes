@@ -1,5 +1,5 @@
 //
-//  CustomBottomNavigationBarViewModifier.swift
+//  SearchableWithPrimaryActionModifier.swift
 //  MyNotes
 //
 //  Created by Shmatov Nikita on 13.10.2024.

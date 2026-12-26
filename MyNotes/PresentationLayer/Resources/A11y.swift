@@ -9,15 +9,6 @@ import Foundation
 
 /// Accessibility labels (localized in `Localizable.xcstrings`) and identifiers (never localized, shared with UI tests).
 enum A11y {
-  enum Common {
-    static let clearTextLabel = LocalizedStringResource(
-      "a11y.common.clearText",
-      defaultValue: "Clear text",
-      comment: "VoiceOver label of the button that clears a text field"
-    )
-    static let clearTextButtonID = "common.clearTextButton"
-  }
-
   enum NoteList {
     static let addNoteLabel = LocalizedStringResource(
       "a11y.noteList.addNote",
@@ -29,16 +20,6 @@ enum A11y {
       defaultValue: "Theme",
       comment: "VoiceOver label of the menu that selects the app theme"
     )
-    static let searchLabel = LocalizedStringResource(
-      "a11y.noteList.search",
-      defaultValue: "Search",
-      comment: "VoiceOver label of the button that shows or hides the search field"
-    )
-    static let searchFieldLabel = LocalizedStringResource(
-      "a11y.noteList.searchField",
-      defaultValue: "Search notes",
-      comment: "VoiceOver label of the search field"
-    )
     static let sortMenuLabel = LocalizedStringResource(
       "a11y.noteList.sortMenu",
       defaultValue: "Sort order",
@@ -47,8 +28,6 @@ enum A11y {
 
     static let addNoteButtonID = "noteList.addNoteButton"
     static let themeMenuID = "noteList.themeMenu"
-    static let searchButtonID = "noteList.searchButton"
-    static let searchFieldID = "noteList.searchField"
     static let sortMenuID = "noteList.sortMenu"
     static let noteCellID = "noteList.noteCell"
     static let confirmDeleteButtonID = "noteList.confirmDeleteButton"
