@@ -11,7 +11,7 @@ import SwiftData
 @MainActor
 let previewContainer: ModelContainer = {
   do {
-    let container = try ModelContainer(for: NoteData.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+    let container = try NotesStore.makeContainer(.inMemory)
     for _ in 0..<5 {
       container.mainContext.insert(NoteData(
         id: UUID(),

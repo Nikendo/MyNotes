@@ -8,6 +8,7 @@
 import Combine
 import SwiftUI
 
+@MainActor
 final class AppSettings: ObservableObject {
   @Published var notesOrder: NotesOrder
   @Published var appTheme: AppTheme
@@ -80,10 +81,10 @@ final class AppSettings: ObservableObject {
 
     var name: String {
       switch self {
-      case .spring: String(localized: "Spring")
-      case .summer: String(localized: "Summer")
-      case .autumn: String(localized: "Autumn")
-      case .winter: String(localized: "Winter")
+      case .spring: String(localized: L10n.Theme.spring)
+      case .summer: String(localized: L10n.Theme.summer)
+      case .autumn: String(localized: L10n.Theme.autumn)
+      case .winter: String(localized: L10n.Theme.winter)
       }
     }
 
@@ -129,6 +130,16 @@ final class AppSettings: ObservableObject {
       case .summer: SummerColors.onSecondaryContrainer
       case .autumn: AutumnColors.onSecondaryContrainer
       case .winter: WinterColors.onSecondaryContrainer
+      }
+    }
+
+    /// Text drawn straight on `backgroundColor`. Picked per theme for at least 4.5:1 contrast with it.
+    var onBackgroundColor: Color {
+      switch self {
+      case .spring: SpringColors.onPrimaryContrainer
+      case .summer: SummerColors.onSecondaryContrainer
+      case .autumn: AutumnColors.onSecondaryContrainer
+      case .winter: WinterColors.onPrimaryContrainer
       }
     }
 

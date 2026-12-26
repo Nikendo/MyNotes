@@ -7,6 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		73B0C0212F1A000100A1B2C3 /* NoteListViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0202F1A000100A1B2C3 /* NoteListViewModelTests.swift */; };
+		73B0C0112F1A000100A1B2C3 /* NotesSchemaV1.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0102F1A000100A1B2C3 /* NotesSchemaV1.swift */; };
+		73B0C0132F1A000100A1B2C3 /* NotesMigrationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0122F1A000100A1B2C3 /* NotesMigrationPlan.swift */; };
+		73B0C0152F1A000100A1B2C3 /* NotesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0142F1A000100A1B2C3 /* NotesStore.swift */; };
+		73B0C0172F1A000100A1B2C3 /* NotesMigrationPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0162F1A000100A1B2C3 /* NotesMigrationPlanTests.swift */; };
+		73B0C00B2F1A000100A1B2C3 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C00A2F1A000100A1B2C3 /* L10n.swift */; };
+		73B0C00D2F1A000100A1B2C3 /* A11y.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C00C2F1A000100A1B2C3 /* A11y.swift */; };
+		73B0C0022F1A000100A1B2C3 /* StorageState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0012F1A000100A1B2C3 /* StorageState.swift */; };
+		73B0C0042F1A000100A1B2C3 /* StorageErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0032F1A000100A1B2C3 /* StorageErrorView.swift */; };
+		73B0C0062F1A000100A1B2C3 /* NoteRepositoryImplTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0052F1A000100A1B2C3 /* NoteRepositoryImplTests.swift */; };
+		73B0C0082F1A000100A1B2C3 /* StorageStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B0C0072F1A000100A1B2C3 /* StorageStateTests.swift */; };
 		730830A229868185007F80E8 /* NoteScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 730830A129868185007F80E8 /* NoteScreenView.swift */; };
 		730830A62986841C007F80E8 /* RoundedButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 730830A52986841C007F80E8 /* RoundedButtonStyle.swift */; };
 		7309C1C02B83FCF200C63A66 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7309C1BF2B83FCF200C63A66 /* AppSettings.swift */; };
@@ -14,16 +25,14 @@
 		733DE60B2957BF6900508D9C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 733DE60A2957BF6900508D9C /* ContentView.swift */; };
 		733DE60D2957BF6B00508D9C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 733DE60C2957BF6B00508D9C /* Assets.xcassets */; };
 		733DE6102957BF6B00508D9C /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 733DE60F2957BF6B00508D9C /* Preview Assets.xcassets */; };
-		733DE61A2957BF6B00508D9C /* MyNotesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 733DE6192957BF6B00508D9C /* MyNotesTests.swift */; };
-		733DE6362957C01700508D9C /* CustomNavigationBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 733DE6352957C01700508D9C /* CustomNavigationBar.swift */; };
+		733DE6362957C01700508D9C /* NoteListTopBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 733DE6352957C01700508D9C /* NoteListTopBar.swift */; };
 		733DE6382957CA4700508D9C /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 733DE6372957CA4700508D9C /* Images.xcassets */; };
 		733DE63A2957CC6900508D9C /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 733DE6392957CC6900508D9C /* Colors.xcassets */; };
 		735575712CB5C5C70059EA24 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 735575702CB5C5C70059EA24 /* Localizable.xcstrings */; };
-		735E99872CB83B4B00436DCB /* TextFieldClearButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 735E99862CB83B4B00436DCB /* TextFieldClearButton.swift */; };
 		73A11A022E2B100100436DCB /* HideKeyboardOnTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73A11A012E2B100100436DCB /* HideKeyboardOnTap.swift */; };
-		7360228F2CBC5896002E645C /* CustomNavigationBarViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7360228E2CBC5896002E645C /* CustomNavigationBarViewModifier.swift */; };
-		736022912CBC5AD9002E645C /* CustomBottomNavigationBarViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736022902CBC5AD9002E645C /* CustomBottomNavigationBarViewModifier.swift */; };
-		736022932CBC5D5C002E645C /* CustomBottomNavigationBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736022922CBC5D5C002E645C /* CustomBottomNavigationBar.swift */; };
+		7360228F2CBC5896002E645C /* ThemedScreenBackgroundModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7360228E2CBC5896002E645C /* ThemedScreenBackgroundModifier.swift */; };
+		736022912CBC5AD9002E645C /* SearchableWithPrimaryActionModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736022902CBC5AD9002E645C /* SearchableWithPrimaryActionModifier.swift */; };
+		736022932CBC5D5C002E645C /* NewNoteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736022922CBC5D5C002E645C /* NewNoteButton.swift */; };
 		736022952CBC6DE1002E645C /* NoteListScreenBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736022942CBC6DE1002E645C /* NoteListScreenBuilder.swift */; };
 		736022972CBC6FE6002E645C /* NoteScreenBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736022962CBC6FE6002E645C /* NoteScreenBuilder.swift */; };
 		7360229A2CBC7BBE002E645C /* NoteEntityMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736022992CBC7BBE002E645C /* NoteEntityMock.swift */; };
@@ -63,6 +72,18 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		73B0C0202F1A000100A1B2C3 /* NoteListViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteListViewModelTests.swift; sourceTree = "<group>"; };
+		73B0C0102F1A000100A1B2C3 /* NotesSchemaV1.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesSchemaV1.swift; sourceTree = "<group>"; };
+		73B0C0122F1A000100A1B2C3 /* NotesMigrationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesMigrationPlan.swift; sourceTree = "<group>"; };
+		73B0C0142F1A000100A1B2C3 /* NotesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesStore.swift; sourceTree = "<group>"; };
+		73B0C0162F1A000100A1B2C3 /* NotesMigrationPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesMigrationPlanTests.swift; sourceTree = "<group>"; };
+		73B0C00A2F1A000100A1B2C3 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		73B0C00C2F1A000100A1B2C3 /* A11y.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = A11y.swift; sourceTree = "<group>"; };
+		73B0C0302F1A000100A1B2C3 /* MyNotes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MyNotes.entitlements; sourceTree = "<group>"; };
+		73B0C0012F1A000100A1B2C3 /* StorageState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageState.swift; sourceTree = "<group>"; };
+		73B0C0032F1A000100A1B2C3 /* StorageErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageErrorView.swift; sourceTree = "<group>"; };
+		73B0C0052F1A000100A1B2C3 /* NoteRepositoryImplTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteRepositoryImplTests.swift; sourceTree = "<group>"; };
+		73B0C0072F1A000100A1B2C3 /* StorageStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageStateTests.swift; sourceTree = "<group>"; };
 		730830A129868185007F80E8 /* NoteScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteScreenView.swift; sourceTree = "<group>"; };
 		730830A52986841C007F80E8 /* RoundedButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundedButtonStyle.swift; sourceTree = "<group>"; };
 		7309C1BF2B83FCF200C63A66 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
@@ -72,16 +93,14 @@
 		733DE60C2957BF6B00508D9C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		733DE60F2957BF6B00508D9C /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		733DE6152957BF6B00508D9C /* MyNotesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyNotesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		733DE6192957BF6B00508D9C /* MyNotesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNotesTests.swift; sourceTree = "<group>"; };
-		733DE6352957C01700508D9C /* CustomNavigationBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomNavigationBar.swift; sourceTree = "<group>"; };
+		733DE6352957C01700508D9C /* NoteListTopBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteListTopBar.swift; sourceTree = "<group>"; };
 		733DE6372957CA4700508D9C /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		733DE6392957CC6900508D9C /* Colors.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Colors.xcassets; sourceTree = "<group>"; };
 		735575702CB5C5C70059EA24 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
-		735E99862CB83B4B00436DCB /* TextFieldClearButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldClearButton.swift; sourceTree = "<group>"; };
 		73A11A012E2B100100436DCB /* HideKeyboardOnTap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HideKeyboardOnTap.swift; sourceTree = "<group>"; };
-		7360228E2CBC5896002E645C /* CustomNavigationBarViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomNavigationBarViewModifier.swift; sourceTree = "<group>"; };
-		736022902CBC5AD9002E645C /* CustomBottomNavigationBarViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomBottomNavigationBarViewModifier.swift; sourceTree = "<group>"; };
-		736022922CBC5D5C002E645C /* CustomBottomNavigationBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomBottomNavigationBar.swift; sourceTree = "<group>"; };
+		7360228E2CBC5896002E645C /* ThemedScreenBackgroundModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemedScreenBackgroundModifier.swift; sourceTree = "<group>"; };
+		736022902CBC5AD9002E645C /* SearchableWithPrimaryActionModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchableWithPrimaryActionModifier.swift; sourceTree = "<group>"; };
+		736022922CBC5D5C002E645C /* NewNoteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewNoteButton.swift; sourceTree = "<group>"; };
 		736022942CBC6DE1002E645C /* NoteListScreenBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteListScreenBuilder.swift; sourceTree = "<group>"; };
 		736022962CBC6FE6002E645C /* NoteScreenBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteScreenBuilder.swift; sourceTree = "<group>"; };
 		736022992CBC7BBE002E645C /* NoteEntityMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteEntityMock.swift; sourceTree = "<group>"; };
@@ -156,6 +175,8 @@
 				7394189B2A820BB400AC553B /* Support */,
 				73C72962295A499600BD4885 /* Models */,
 				733DE6082957BF6900508D9C /* MyNotesApp.swift */,
+				73B0C0012F1A000100A1B2C3 /* StorageState.swift */,
+				73B0C0302F1A000100A1B2C3 /* MyNotes.entitlements */,
 				733DE6372957CA4700508D9C /* Images.xcassets */,
 				733DE6392957CC6900508D9C /* Colors.xcassets */,
 				733DE60C2957BF6B00508D9C /* Assets.xcassets */,
@@ -176,7 +197,10 @@
 			isa = PBXGroup;
 			children = (
 				737365342E2A87B800332472 /* MapperTests */,
-				733DE6192957BF6B00508D9C /* MyNotesTests.swift */,
+				73B0C0222F1A000100A1B2C3 /* PresentationTests */,
+				73B0C0092F1A000100A1B2C3 /* RepositoryTests */,
+				73B0C0192F1A000100A1B2C3 /* SchemaTests */,
+				73B0C0072F1A000100A1B2C3 /* StorageStateTests.swift */,
 			);
 			path = MyNotesTests;
 			sourceTree = "<group>";
@@ -184,9 +208,10 @@
 		733DE6322957BFAB00508D9C /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				736022922CBC5D5C002E645C /* CustomBottomNavigationBar.swift */,
-				733DE6352957C01700508D9C /* CustomNavigationBar.swift */,
+				736022922CBC5D5C002E645C /* NewNoteButton.swift */,
+				733DE6352957C01700508D9C /* NoteListTopBar.swift */,
 				730830A52986841C007F80E8 /* RoundedButtonStyle.swift */,
+				73B0C0032F1A000100A1B2C3 /* StorageErrorView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -194,10 +219,9 @@
 		735E99852CB83B4700436DCB /* Modifiers */ = {
 			isa = PBXGroup;
 			children = (
-				735E99862CB83B4B00436DCB /* TextFieldClearButton.swift */,
 				73A11A012E2B100100436DCB /* HideKeyboardOnTap.swift */,
-				7360228E2CBC5896002E645C /* CustomNavigationBarViewModifier.swift */,
-				736022902CBC5AD9002E645C /* CustomBottomNavigationBarViewModifier.swift */,
+				7360228E2CBC5896002E645C /* ThemedScreenBackgroundModifier.swift */,
+				736022902CBC5AD9002E645C /* SearchableWithPrimaryActionModifier.swift */,
 			);
 			path = Modifiers;
 			sourceTree = "<group>";
@@ -208,6 +232,14 @@
 				736022992CBC7BBE002E645C /* NoteEntityMock.swift */,
 			);
 			path = Mock;
+			sourceTree = "<group>";
+		};
+		73B0C0092F1A000100A1B2C3 /* RepositoryTests */ = {
+			isa = PBXGroup;
+			children = (
+				73B0C0052F1A000100A1B2C3 /* NoteRepositoryImplTests.swift */,
+			);
+			path = RepositoryTests;
 			sourceTree = "<group>";
 		};
 		737365342E2A87B800332472 /* MapperTests */ = {
@@ -245,6 +277,32 @@
 			path = Entity;
 			sourceTree = "<group>";
 		};
+		73B0C0182F1A000100A1B2C3 /* Schema */ = {
+			isa = PBXGroup;
+			children = (
+				73B0C0122F1A000100A1B2C3 /* NotesMigrationPlan.swift */,
+				73B0C0102F1A000100A1B2C3 /* NotesSchemaV1.swift */,
+				73B0C0142F1A000100A1B2C3 /* NotesStore.swift */,
+			);
+			path = Schema;
+			sourceTree = "<group>";
+		};
+		73B0C0192F1A000100A1B2C3 /* SchemaTests */ = {
+			isa = PBXGroup;
+			children = (
+				73B0C0162F1A000100A1B2C3 /* NotesMigrationPlanTests.swift */,
+			);
+			path = SchemaTests;
+			sourceTree = "<group>";
+		};
+		73B0C0222F1A000100A1B2C3 /* PresentationTests */ = {
+			isa = PBXGroup;
+			children = (
+				73B0C0202F1A000100A1B2C3 /* NoteListViewModelTests.swift */,
+			);
+			path = PresentationTests;
+			sourceTree = "<group>";
+		};
 		73924C5D2CB88F660034D62E /* DataLayer */ = {
 			isa = PBXGroup;
 			children = (
@@ -252,6 +310,7 @@
 				73DFA36C2CB9449900B32204 /* Repository */,
 				7378A6642CB8905F0074A5C4 /* Mapper */,
 				73924C5E2CB88F6D0034D62E /* Entity */,
+				73B0C0182F1A000100A1B2C3 /* Schema */,
 			);
 			path = DataLayer;
 			sourceTree = "<group>";
@@ -330,10 +389,20 @@
 			path = Repository;
 			sourceTree = "<group>";
 		};
+		73B0C00E2F1A000100A1B2C3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				73B0C00C2F1A000100A1B2C3 /* A11y.swift */,
+				73B0C00A2F1A000100A1B2C3 /* L10n.swift */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		73DFA3772CB9682D00B32204 /* PresentationLayer */ = {
 			isa = PBXGroup;
 			children = (
 				735E99852CB83B4700436DCB /* Modifiers */,
+				73B0C00E2F1A000100A1B2C3 /* Resources */,
 				73C7295F295A3FA500BD4885 /* UserStories */,
 				733DE6322957BFAB00508D9C /* Views */,
 				733DE60A2957BF6900508D9C /* ContentView.swift */,
@@ -460,14 +529,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				73D2E0962A23F94100FE0D6D /* NoteScreenFlow.swift in Sources */,
-				735E99872CB83B4B00436DCB /* TextFieldClearButton.swift in Sources */,
 				73A11A022E2B100100436DCB /* HideKeyboardOnTap.swift in Sources */,
 				73DDE75C2CB56C670015FB29 /* SystemIcons.swift in Sources */,
 				73DFA36E2CB9449C00B32204 /* NoteRepositoryImpl.swift in Sources */,
 				73DFA3742CB9653600B32204 /* DeleteNoteUseCase.swift in Sources */,
-				7360228F2CBC5896002E645C /* CustomNavigationBarViewModifier.swift in Sources */,
+				7360228F2CBC5896002E645C /* ThemedScreenBackgroundModifier.swift in Sources */,
 				73DFA3692CB943FE00B32204 /* NoteRepository.swift in Sources */,
-				736022912CBC5AD9002E645C /* CustomBottomNavigationBarViewModifier.swift in Sources */,
+				736022912CBC5AD9002E645C /* SearchableWithPrimaryActionModifier.swift in Sources */,
 				7360229A2CBC7BBE002E645C /* NoteEntityMock.swift in Sources */,
 				73DFA37F2CB99A8D00B32204 /* NoteListModel.swift in Sources */,
 				73FE6C342BC6C64700567D69 /* NoteScreenViewState.swift in Sources */,
@@ -481,7 +549,7 @@
 				7393B84F2A0C1EE70021BF2A /* NoteScreenViewModel.swift in Sources */,
 				730830A229868185007F80E8 /* NoteScreenView.swift in Sources */,
 				73DFA37D2CB9787200B32204 /* NoteListViewModel.swift in Sources */,
-				733DE6362957C01700508D9C /* CustomNavigationBar.swift in Sources */,
+				733DE6362957C01700508D9C /* NoteListTopBar.swift in Sources */,
 				73DFA3812CB9B97D00B32204 /* NoteScreenModel.swift in Sources */,
 				73DFA37B2CB96FD400B32204 /* NoteListView.swift in Sources */,
 				7378A6672CB8907E0074A5C4 /* NoteMapper.swift in Sources */,
@@ -492,9 +560,16 @@
 				73924C602CB88F860034D62E /* NoteData.swift in Sources */,
 				730830A62986841C007F80E8 /* RoundedButtonStyle.swift in Sources */,
 				733DE60B2957BF6900508D9C /* ContentView.swift in Sources */,
-				736022932CBC5D5C002E645C /* CustomBottomNavigationBar.swift in Sources */,
+				736022932CBC5D5C002E645C /* NewNoteButton.swift in Sources */,
 				7394189D2A820BDA00AC553B /* PreviewNoteContainer.swift in Sources */,
 				733DE6092957BF6900508D9C /* MyNotesApp.swift in Sources */,
+				73B0C0112F1A000100A1B2C3 /* NotesSchemaV1.swift in Sources */,
+				73B0C0132F1A000100A1B2C3 /* NotesMigrationPlan.swift in Sources */,
+				73B0C0152F1A000100A1B2C3 /* NotesStore.swift in Sources */,
+				73B0C00B2F1A000100A1B2C3 /* L10n.swift in Sources */,
+				73B0C00D2F1A000100A1B2C3 /* A11y.swift in Sources */,
+				73B0C0022F1A000100A1B2C3 /* StorageState.swift in Sources */,
+				73B0C0042F1A000100A1B2C3 /* StorageErrorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -503,7 +578,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				737365362E2A880900332472 /* MapperTests.swift in Sources */,
-				733DE61A2957BF6B00508D9C /* MyNotesTests.swift in Sources */,
+				73B0C0062F1A000100A1B2C3 /* NoteRepositoryImplTests.swift in Sources */,
+				73B0C0082F1A000100A1B2C3 /* StorageStateTests.swift in Sources */,
+				73B0C0212F1A000100A1B2C3 /* NoteListViewModelTests.swift in Sources */,
+				73B0C0172F1A000100A1B2C3 /* NotesMigrationPlanTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -641,6 +719,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = MyNotes/MyNotes.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"MyNotes/Preview Content\"";
@@ -651,8 +730,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -666,7 +745,8 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
@@ -678,6 +758,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = MyNotes/MyNotes.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"MyNotes/Preview Content\"";
@@ -688,8 +769,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -703,7 +784,8 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
@@ -726,7 +808,8 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyNotes.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MyNotes";
 			};
@@ -750,7 +833,8 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyNotes.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MyNotes";
 			};

@@ -13,6 +13,8 @@ struct NoteScreenView: View {
 
   @EnvironmentObject private var appSettings: AppSettings
   @Environment(\.dismiss) var dismiss
+  @ScaledMetric(relativeTo: .title3) private var moodCircleSize: CGFloat = 40
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   // MARK: - Private Properties
 
@@ -64,29 +66,58 @@ private extension NoteScreenView {
 
   var headerView: some View {
     HStack {
-      Button("Close", systemImage: SystemIcons.close.name, action: viewModel.cancel)
+      Button(L10n.NoteScreen.close, systemImage: SystemIcons.close.name, action: viewModel.cancel)
         .foregroundStyle(appSettings.appTheme.onPrimaryContainerColor)
         .labelStyle(.iconOnly)
         .padding()
+        .accessibilityIdentifier(A11y.NoteScreen.closeButtonID)
       
       Spacer()
       
-      Button(
-        viewModel.noteViewState == .preview ? "Edit" : "Save",
-        systemImage: viewModel.noteViewState == .preview ? SystemIcons.edit.name : SystemIcons.accept.name,
-        action: viewModel.noteViewState == .preview ? viewModel.switchToEditMode : viewModel.save      )
-      .foregroundStyle(appSettings.appTheme.onPrimaryContainerColor.opacity(viewModel.canSave ? 1.0 : 0.6))
-      .labelStyle(.titleAndIcon)
-      .padding()
-      .disabled(!viewModel.canSave)
+      // At accessibility text sizes the title wraps by syllables, so only the icon is shown.
+      // VoiceOver still reads the title, and Large Content Viewer shows it on long press.
+      if dynamicTypeSize.isAccessibilitySize {
+        editOrSaveButton
+          .labelStyle(.iconOnly)
+          .accessibilityShowsLargeContentViewer()
+      } else {
+        editOrSaveButton
+          .labelStyle(.titleAndIcon)
+      }
     }
   }
 
-  var subheaderView: some View {
-    HStack(spacing: 0) {
-      datePickerView
-      Spacer()
-      moodPickerView
+  var editOrSaveButton: some View {
+    Button(
+      viewModel.noteViewState == .preview ? L10n.NoteScreen.edit : L10n.NoteScreen.save,
+      systemImage: viewModel.noteViewState == .preview ? SystemIcons.edit.name : SystemIcons.accept.name,
+      action: {
+        if viewModel.noteViewState == .preview {
+          viewModel.switchToEditMode()
+        } else {
+          viewModel.save()
+        }
+      }
+    )
+    .foregroundStyle(appSettings.appTheme.onPrimaryContainerColor.opacity(viewModel.canSave ? 1.0 : 0.6))
+    .padding()
+    .disabled(!viewModel.canSave)
+    .accessibilityIdentifier(A11y.NoteScreen.editOrSaveButtonID)
+  }
+
+  @ViewBuilder var subheaderView: some View {
+    if dynamicTypeSize.isAccessibilitySize {
+      VStack(alignment: .leading, spacing: 0) {
+        datePickerView
+        moodPickerView
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+    } else {
+      HStack(spacing: 0) {
+        datePickerView
+        Spacer()
+        moodPickerView
+      }
     }
   }
 
@@ -102,6 +133,8 @@ private extension NoteScreenView {
     .padding()
     .tint(appSettings.appTheme.onPrimaryContainerColor)
     .disabled(viewModel.noteViewState == .preview)
+    .accessibilityLabel(A11y.NoteScreen.dateLabel)
+    .accessibilityIdentifier(A11y.NoteScreen.datePickerID)
   }
 
   var moodPickerView: some View {
@@ -110,21 +143,24 @@ private extension NoteScreenView {
       content: {
         ForEach(Mood.allCases, id: \.self) {
           Text($0.rawValue)
-            .font(.system(size: 20))
+            .accessibilityLabel(A11y.Mood.label(for: $0))
         }
       },
       label: {
         ZStack {
           Circle().opacity(0.1)
-            .frame(maxWidth: 40)
+            .frame(width: moodCircleSize, height: moodCircleSize)
           Text(viewModel.mood.rawValue)
-            .font(.system(size: 20))
+            .font(.title3)
         }
         .padding()
       }
     )
     .accentColor(appSettings.appTheme.onPrimaryContainerColor)
     .disabled(viewModel.noteViewState == .preview)
+    .accessibilityLabel(A11y.NoteScreen.moodLabel)
+    .accessibilityValue(A11y.Mood.label(for: viewModel.mood))
+    .accessibilityIdentifier(A11y.NoteScreen.moodPickerID)
   }
 
   var textsView: some View {
@@ -137,7 +173,7 @@ private extension NoteScreenView {
   }
 
   var titleView: some View {
-    TextField("Title", text: $viewModel.title, axis: .vertical)
+    TextField(L10n.NoteScreen.titlePlaceholder, text: $viewModel.title, axis: .vertical)
       .font(.title)
       .fontWeight(.semibold)
       .foregroundStyle(appSettings.appTheme.onPrimaryContainerColor)
@@ -146,10 +182,11 @@ private extension NoteScreenView {
       .disabled(viewModel.noteViewState == .preview)
       .padding(.top, 8)
       .padding(.leading, 4)
+      .accessibilityIdentifier(A11y.NoteScreen.titleFieldID)
   }
 
   var messageView: some View {
-    TextField("Write here...", text: $viewModel.message, axis: .vertical)
+    TextField(L10n.NoteScreen.messagePlaceholder, text: $viewModel.message, axis: .vertical)
       .font(.body)
       .fontWeight(.semibold)
       .foregroundStyle(appSettings.appTheme.onSecondaryContainerColor)
@@ -157,6 +194,7 @@ private extension NoteScreenView {
       .disabled(viewModel.noteViewState == .preview)
       .padding(.top, 8)
       .padding(.leading, 4)
+      .accessibilityIdentifier(A11y.NoteScreen.messageFieldID)
   }
 }
 

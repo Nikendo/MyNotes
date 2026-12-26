@@ -22,7 +22,11 @@ struct NoteListView: View {
       List {
         Group {
           contentHeaderView
-          notesList
+          if let emptyState = viewModel.emptyState {
+            emptyStateView(emptyState)
+          } else {
+            notesList
+          }
         }
         .listRowSeparator(.hidden)
         .listRowInsets(EdgeInsets())
@@ -39,21 +43,37 @@ struct NoteListView: View {
       .listStyle(.inset)
       .scrollContentBackground(.hidden)
       .listRowSpacing(16)
-      .background(appSettings.appTheme.backgroundColor)
-      .ignoresSafeArea(.container)
-      .customNavigationBar(searchableText: $viewModel.searchableText)
-      .customBottomNavigationbar {
-        viewModel.navigateToNewNote()
+      .confirmationDialog(
+        Text(L10n.NoteList.deleteConfirmationTitle),
+        isPresented: isDeleteConfirmationPresented,
+        titleVisibility: .visible,
+        presenting: viewModel.noteToDelete
+      ) { note in
+        Button(role: .destructive) {
+          Task { await viewModel.confirmDelete(note: note) }
+        } label: {
+          Text(L10n.NoteList.delete)
+        }
+        .accessibilityIdentifier(A11y.NoteList.confirmDeleteButtonID)
+        Button(role: .cancel) {
+          viewModel.cancelDelete()
+        } label: {
+          Text(L10n.NoteList.cancel)
+        }
+      } message: { _ in
+        Text(L10n.NoteList.deleteConfirmationMessage)
+      }
+      .themedScreenBackground(appSettings.appTheme.backgroundColor)
+      .noteListTopBar(appTheme: $appSettings.appTheme, notesOrder: $appSettings.notesOrder)
+      .searchable(
+        text: $viewModel.searchableText,
+        prompt: Text(L10n.NoteList.searchPlaceholder),
+        primaryActionTint: appSettings.appTheme.newNoteButtonBackgroundColor
+      ) {
+        NewNoteButton { viewModel.navigateToNewNote() }
       }
     }
     .hideKeyboardOnTap()
-    .onAppear(perform: viewModel.bindInput)
-    .onChange(of: viewModel.navigationPath) {
-      viewModel.refreshData()
-    }
-    .task {
-      await viewModel.fetchAllNotes()
-    }
   }
   
   private var contentHeaderView: some View {
@@ -63,21 +83,58 @@ struct NoteListView: View {
   }
   
   private var notesList: some View {
-    ForEach(appSettings.notesOrder == .reversed ? viewModel.notes.reversed() : viewModel.notes, id: \.hashValue) { note in
-      NoteCellView(note: note)
-        .padding(.horizontal)
-        .onTapGesture {
-          viewModel.navigateToExistedNote(note: note)
-        }
+    ForEach(appSettings.notesOrder == .reversed ? viewModel.notes.reversed() : viewModel.notes, id: \.id) { note in
+      Button {
+        viewModel.navigateToExistedNote(note: note)
+      } label: {
+        NoteCellView(note: note)
+      }
+      .buttonStyle(.plain)
+      .padding(.horizontal)
+      .accessibilityIdentifier(A11y.NoteList.noteCellID)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
           Button(
-            role: .destructive,
-            action: { viewModel.deleteNoteUseCase(note: note) },
-            label: { Label("Delete", systemImage: "trash") }
+            action: { viewModel.requestDelete(note: note) },
+            label: { Label(L10n.NoteList.delete, systemImage: "trash") }
           )
+          .labelStyle(.iconOnly)
           .tint(appSettings.appTheme.backgroundColor)
         }
     }
+  }
+
+  private func emptyStateView(_ emptyState: NoteListViewModel.EmptyState) -> some View {
+    let title: LocalizedStringResource
+    let message: LocalizedStringResource
+    let systemImage: String
+    switch emptyState {
+    case .noNotes:
+      title = L10n.NoteList.emptyTitle
+      message = L10n.NoteList.emptyMessage
+      systemImage = "square.and.pencil"
+    case let .noSearchResults(query):
+      title = L10n.NoteList.noSearchResultsTitle
+      message = L10n.NoteList.noSearchResultsMessage(query)
+      systemImage = "magnifyingglass"
+    }
+    return ContentUnavailableView {
+      Label { Text(title) } icon: { Image(systemName: systemImage) }
+    } description: {
+      Text(message)
+    }
+    .foregroundStyle(appSettings.appTheme.onBackgroundColor)
+    .padding(.horizontal)
+    .accessibilityElement(children: .combine)
+    .accessibilityIdentifier(A11y.NoteList.emptyStateID)
+  }
+
+  private var isDeleteConfirmationPresented: Binding<Bool> {
+    Binding(
+      get: { viewModel.noteToDelete != nil },
+      set: { isPresented in
+        if !isPresented { viewModel.cancelDelete() }
+      }
+    )
   }
 }
 
