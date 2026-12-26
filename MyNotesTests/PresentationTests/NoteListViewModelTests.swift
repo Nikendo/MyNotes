@@ -91,6 +91,54 @@ struct NoteListViewModelSearchTests {
   }
 }
 
+@Suite("NoteListViewModel year separators")
+struct NoteListViewModelYearSeparatorTests {
+  private let calendar: Calendar = {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = .gmt
+    return calendar
+  }()
+
+  private func note(_ year: Int, _ month: Int, _ day: Int) throws -> Note {
+    let date = try #require(calendar.date(from: DateComponents(year: year, month: month, day: day)))
+    return Note(id: UUID(), date: date, mood: .normal, title: "Note", message: "")
+  }
+
+  @Test func newestFirstShowsYearOfNotesBelow() throws {
+    let newer = try note(2027, 1, 1)
+    let older = try note(2026, 12, 31)
+
+    #expect(NoteListViewModel.yearSeparators(for: [newer, older], calendar: calendar) == [older.id: older.date])
+  }
+
+  @Test func oldestFirstShowsYearOfNotesBelow() throws {
+    let older = try note(2026, 12, 31)
+    let newer = try note(2027, 1, 1)
+
+    #expect(NoteListViewModel.yearSeparators(for: [older, newer], calendar: calendar) == [newer.id: newer.date])
+  }
+
+  @Test func sameYearHasNoSeparators() throws {
+    let notes = [try note(2026, 12, 31), try note(2026, 6, 1), try note(2026, 1, 1)]
+
+    #expect(NoteListViewModel.yearSeparators(for: notes, calendar: calendar).isEmpty)
+  }
+
+  @Test func everyYearChangeHasItsOwnSeparator() throws {
+    let notes = [try note(2027, 1, 1), try note(2026, 5, 1), try note(2024, 5, 1)]
+
+    #expect(
+      NoteListViewModel.yearSeparators(for: notes, calendar: calendar)
+        == [notes[1].id: notes[1].date, notes[2].id: notes[2].date]
+    )
+  }
+
+  @Test func shortListsHaveNoSeparators() throws {
+    #expect(NoteListViewModel.yearSeparators(for: [], calendar: calendar).isEmpty)
+    #expect(NoteListViewModel.yearSeparators(for: [try note(2026, 1, 1)], calendar: calendar).isEmpty)
+  }
+}
+
 @MainActor
 @Suite("NoteListViewModel empty state")
 struct NoteListViewModelEmptyStateTests {

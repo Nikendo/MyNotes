@@ -91,6 +91,15 @@ final class NoteListViewModel: ObservableObject {
     return notes.filter { $0.title.localizedStandardContains(query) || $0.message.localizedStandardContains(query) }
   }
 
+  nonisolated static func yearSeparators(for notes: [Note], calendar: Calendar = .current) -> [UUID: Date] {
+    var separators: [UUID: Date] = [:]
+    for (previous, next) in zip(notes, notes.dropFirst())
+    where !calendar.isDate(previous.date, equalTo: next.date, toGranularity: .year) {
+      separators[next.id] = next.date
+    }
+    return separators
+  }
+
   nonisolated static func emptyState(allNotes: [Note], shownNotes: [Note], query: String) -> EmptyState? {
     if allNotes.isEmpty { return .noNotes }
     if shownNotes.isEmpty { return .noSearchResults(query: query) }

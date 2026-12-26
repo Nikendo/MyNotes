@@ -90,8 +90,13 @@ struct NoteListView: View {
       .scaledToFit()
   }
   
-  private var notesList: some View {
-    ForEach(appSettings.notesOrder == .reversed ? viewModel.notes.reversed() : viewModel.notes, id: \.id) { note in
+  @ViewBuilder private var notesList: some View {
+    let notes = appSettings.notesOrder == .reversed ? viewModel.notes.reversed() : viewModel.notes
+    let yearSeparators = NoteListViewModel.yearSeparators(for: notes)
+    ForEach(notes, id: \.id) { note in
+      if let date = yearSeparators[note.id] {
+        yearSeparator(date)
+      }
       Button {
         viewModel.navigateToExistedNote(note: note)
       } label: {
@@ -109,6 +114,28 @@ struct NoteListView: View {
           .tint(appSettings.appTheme.accentColor)
         }
     }
+  }
+
+  private func yearSeparator(_ date: Date) -> some View {
+    HStack(spacing: 12) {
+      separatorLine
+      Text(date, format: .dateTime.year())
+        .font(.headline)
+        .fixedSize()
+      separatorLine
+    }
+    .foregroundStyle(appSettings.appTheme.onBackgroundColor)
+    .padding(.horizontal)
+    .accessibilityElement(children: .combine)
+    .accessibilityAddTraits(.isHeader)
+    .accessibilityIdentifier(A11y.NoteList.yearSeparatorID)
+  }
+
+  private var separatorLine: some View {
+    Rectangle()
+      .frame(height: 1)
+      .opacity(0.5)
+      .accessibilityHidden(true)
   }
 
   private func emptyStateView(_ emptyState: NoteListViewModel.EmptyState) -> some View {
