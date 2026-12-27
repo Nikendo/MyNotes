@@ -1,4 +1,4 @@
-# MyNotes
+# Season Notes
 
 A simple diary app for iPhone. Write down how your day went, mark your mood and find old notes with search.
 
