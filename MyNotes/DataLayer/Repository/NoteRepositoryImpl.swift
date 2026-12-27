@@ -8,8 +8,10 @@
 import SwiftData
 import Foundation
 import Combine
+import os
 
 final class NoteRepositoryImpl: NoteRepository {
+  private let logger = Logger(subsystem: "com.nikendo.app.MyNotes", category: "NoteRepository")
   
   private var modelContext: ModelContext
   private let notesSubject = CurrentValueSubject<[Note], Never>([])
@@ -20,7 +22,11 @@ final class NoteRepositoryImpl: NoteRepository {
   
   init(modelContext: ModelContext) {
     self.modelContext = modelContext
-    try? publishNotes()
+    do {
+      try publishNotes()
+    } catch {
+      logger.error("Failed to load notes: \(error.localizedDescription, privacy: .public)")
+    }
   }
   
   func save(note: Note) async throws {
@@ -48,7 +54,7 @@ final class NoteRepositoryImpl: NoteRepository {
   func delete(note: Note) async throws {
     let descriptor = FetchDescriptor<NoteData>()
     guard let persistentModel = try modelContext.fetch(descriptor).first(where: { $0.id == note.id }) else {
-      print("Note with id \(note.id) not found.")
+      logger.warning("Note to delete not found: \(note.id, privacy: .public)")
       return
     }
     modelContext.delete(persistentModel)
