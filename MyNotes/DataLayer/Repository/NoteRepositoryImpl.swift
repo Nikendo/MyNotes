@@ -7,13 +7,26 @@
 
 import SwiftData
 import Foundation
+import Combine
+import os
 
 final class NoteRepositoryImpl: NoteRepository {
+  private let logger = Logger(subsystem: "com.nikendo.app.MyNotes", category: "NoteRepository")
   
-  private let modelContext: ModelContext
+  private var modelContext: ModelContext
+  private let notesSubject = CurrentValueSubject<[Note], Never>([])
+
+  var notesPublisher: AnyPublisher<[Note], Never> {
+    notesSubject.eraseToAnyPublisher()
+  }
   
   init(modelContext: ModelContext) {
     self.modelContext = modelContext
+    do {
+      try publishNotes()
+    } catch {
+      logger.error("Failed to load notes: \(error.localizedDescription, privacy: .public)")
+    }
   }
   
   func save(note: Note) async throws {
@@ -34,24 +47,36 @@ final class NoteRepositoryImpl: NoteRepository {
     }
     
     guard modelContext.hasChanges else { return }
-    try modelContext.save()
+    try saveOrResetContext()
+    try publishNotes()
   }
   
   func delete(note: Note) async throws {
     let descriptor = FetchDescriptor<NoteData>()
     guard let persistentModel = try modelContext.fetch(descriptor).first(where: { $0.id == note.id }) else {
-      print("Note with id \(note.id) not found.")
+      logger.warning("Note to delete not found: \(note.id, privacy: .public)")
       return
     }
     modelContext.delete(persistentModel)
     
     guard modelContext.hasChanges else { return }
-    try modelContext.save()
+    try saveOrResetContext()
+    try publishNotes()
   }
-  
-  func fetchAllNotes() async throws -> [Note] {
-    let descriptor = FetchDescriptor<NoteData>()
-    let domainModels = try modelContext.fetch(descriptor).map { Note(from: $0) }
-    return domainModels
+
+  private func saveOrResetContext() throws {
+    do {
+      try modelContext.save()
+    } catch {
+      modelContext = ModelContext(modelContext.container)
+      throw error
+    }
+  }
+
+  /// Publishes all notes sorted by date, oldest first.
+  private func publishNotes() throws {
+    let descriptor = FetchDescriptor<NoteData>(sortBy: [SortDescriptor(\.date, order: .forward)])
+    let notes = try modelContext.fetch(descriptor).map { Note(from: $0) }
+    notesSubject.send(notes)
   }
 }

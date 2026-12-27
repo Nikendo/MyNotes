@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import os
 
 @MainActor
 final class NoteScreenViewModel: ObservableObject {
@@ -16,12 +17,15 @@ final class NoteScreenViewModel: ObservableObject {
   private let model: NoteScreenModel
   private let id: UUID
   private var note: Note
+  private let logger = Logger(subsystem: "com.nikendo.app.MyNotes", category: "NoteScreen")
   
   // MARK: - Publishers
 
   @Published var noteViewState: ViewState
   @Published private(set) var destination: Flow.Destination = .none
   @Published private(set) var canSave: Bool = false
+  @Published var isDiscardConfirmationPresented: Bool = false
+  @Published var isSaveErrorPresented: Bool = false
   
   @Published var date: Date
   @Published var mood: Mood
@@ -46,13 +50,15 @@ final class NoteScreenViewModel: ObservableObject {
   }
 
   func save() {
-    self.note = Note(id: id, date: date, mood: mood, title: title, message: message)
+    let editedNote = editedNote
     Task {
       do {
-        try await model.saveNote(note: note)
+        try await model.saveNote(note: editedNote)
+        note = editedNote
         destination = .save
       } catch {
-        print(error.localizedDescription)
+        logger.error("Failed to save the note: \(error.localizedDescription, privacy: .public)")
+        isSaveErrorPresented = true
       }
     }
   }
@@ -62,7 +68,28 @@ final class NoteScreenViewModel: ObservableObject {
   }
 
   func cancel() {
+    if hasUnsavedChanges {
+      isDiscardConfirmationPresented = true
+    } else {
+      destination = .cancel
+    }
+  }
+
+  func discardChanges() {
+    isDiscardConfirmationPresented = false
     destination = .cancel
+  }
+
+  private var editedNote: Note {
+    Note(id: id, date: date, mood: mood, title: title, message: message)
+  }
+
+  private var hasUnsavedChanges: Bool {
+    switch noteViewState {
+    case .preview: false
+    case .new: !title.isEmpty || !message.isEmpty
+    case .edit: editedNote != note
+    }
   }
   
   func bindInput() {

@@ -5,6 +5,8 @@
 //  Created by Shmatov Nikita on 11.10.2024.
 //
 
+import Combine
+
 protocol FetchAllNotesUseCase: AnyObject {
-  func execute() async throws -> [Note]
+  var notesPublisher: AnyPublisher<[Note], Never> { get }
 }

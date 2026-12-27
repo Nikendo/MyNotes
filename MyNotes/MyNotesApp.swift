@@ -6,25 +6,25 @@
 //
 
 import SwiftUI
-import SwiftData
 
 @main
 struct MyNotesApp: App {
   @StateObject var appSettings = AppSettings()
-  private let repository: NoteRepository = {
-    do {
-      let modelContainer = try ModelContainer(for: NoteData.self)
-      return NoteRepositoryImpl(modelContext: ModelContext(modelContainer))
-    } catch {
-      fatalError(error.localizedDescription)
-    }
-  }()
-  
+  @State private var storage = StorageState.load()
+
   var body: some Scene {
     WindowGroup {
-      ContentView(repository: repository)
-        .preferredColorScheme(.light)
-        .tint(appSettings.appTheme.onSecondaryContainerColor)
+      Group {
+        switch storage {
+        case let .ready(repository):
+          ContentView(repository: repository)
+        case .failed:
+          StorageErrorView {
+            storage = StorageState.load()
+          }
+        }
+      }
+      .tint(appSettings.appTheme.accentColor)
     }
     .environmentObject(appSettings)
   }
