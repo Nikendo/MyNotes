@@ -134,6 +134,13 @@ final class AppSettings: ObservableObject {
       }
     }
 
+    var containerAccentColor: Color {
+      switch self {
+      case .autumn: AutumnColors.onPrimaryContrainer
+      case .spring, .summer, .winter: accentColor
+      }
+    }
+
     var containerColorScheme: ColorScheme {
       switch self {
       case .autumn: .dark

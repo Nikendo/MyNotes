@@ -25,7 +25,7 @@ struct NotesMigrationPlanTests {
   @Test func storeCreatedBeforeVersioningOpensAndKeepsNotes() throws {
     defer { try? FileManager.default.removeItem(at: directory) }
     let url = directory.appending(path: "legacy.store")
-    let legacyNote = NoteData(id: UUID(), date: .now, mood: .happy, title: "Legacy", message: "Written by an old build")
+    let legacyNote = Note(id: UUID(), date: .now, mood: .happy, title: "Legacy", message: "Written by an old build")
 
     do {
       let legacySchema = Schema([NoteData.self])
@@ -34,14 +34,14 @@ struct NotesMigrationPlanTests {
         configurations: ModelConfiguration(schema: legacySchema, url: url)
       )
       let context = ModelContext(legacyContainer)
-      context.insert(legacyNote)
+      context.insert(NoteData(from: legacyNote))
       try context.save()
     }
 
     let container = try NotesStore.makeContainer(.file(url))
     let notes = try ModelContext(container).fetch(FetchDescriptor<NoteData>()).map { Note(from: $0) }
 
-    #expect(notes == [Note(from: legacyNote)])
+    #expect(notes == [legacyNote])
   }
 
   @Test func reopeningVersionedStoreKeepsNotes() throws {

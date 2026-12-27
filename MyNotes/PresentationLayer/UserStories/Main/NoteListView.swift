@@ -79,7 +79,9 @@ struct NoteListView: View {
           viewModel.navigateToNewNote()
         }
       }
+      .environment(\.colorScheme, .light)
     }
+    .preferredColorScheme(viewModel.navigationPath.isEmpty ? .light : appSettings.appTheme.containerColorScheme)
     .hideKeyboardOnTap()
   }
   

@@ -46,6 +46,7 @@ struct NoteScreenView: View {
     } message: {
       Text(L10n.NoteScreen.saveErrorMessage)
     }
+    .tint(appSettings.appTheme.containerAccentColor)
   }
 }
 
@@ -152,7 +153,7 @@ private extension NoteScreenView {
     )
     .labelsHidden()
     .padding()
-    .tint(appSettings.appTheme.accentColor)
+    .tint(appSettings.appTheme.containerAccentColor)
     .disabled(viewModel.noteViewState == .preview)
     .accessibilityLabel(A11y.NoteScreen.dateLabel)
     .accessibilityIdentifier(A11y.NoteScreen.datePickerID)

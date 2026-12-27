@@ -1,4 +1,15 @@
-The MyNotes project - it's clone of the My Diary - Journal with Lock
+# MyNotes
+
+A simple diary app for iPhone. Write down how your day went, mark your mood and find old notes with search.
+
+- Four seasonal themes with matching app icons
+- Notes are stored only on your device
+- English and Russian
+- iOS 17 and later
+
+Built with SwiftUI and SwiftData, following Clean Architecture and MVVM.
+
+## Screenshots
 
 <img width="400" alt="Main screen. Spring theme. Themes selector" src="https://github.com/user-attachments/assets/eaa54375-ee7c-4ecc-a74b-02d769712bcf" />
 <img width="400" alt="Main screen. Summer theme" src="https://github.com/user-attachments/assets/a2cca75a-0b74-4210-bf6b-339bf319d121" />

@@ -100,6 +100,7 @@ private struct FloatingSearchBarModifier<PrimaryAction: View>: ViewModifier {
   private var searchField: some View {
     HStack(spacing: 10) {
       Image(systemName: "magnifyingglass")
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityHidden(true)
       TextField(text: $text, prompt: prompt.foregroundStyle(Color.primary.opacity(0.75))) { prompt }
         .focused($isFocused)
@@ -152,6 +153,7 @@ struct FloatingCircleButtonStyle: ButtonStyle {
       .labelStyle(.iconOnly)
       .font(font)
       .imageScale(.medium)
+      .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
       .frame(width: size, height: size)
       .floatingBarBackground(in: Circle(), tint: tint, tintOpacity: isProminent ? 1 : 0.4)
       .contentShape(Circle())

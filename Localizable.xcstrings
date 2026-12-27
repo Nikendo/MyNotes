@@ -464,7 +464,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Продолжить редактирование"
+            "value" : "Отмена"
           }
         }
       }
