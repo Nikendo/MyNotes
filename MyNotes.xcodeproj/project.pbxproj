@@ -29,6 +29,7 @@
 		733DE6382957CA4700508D9C /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 733DE6372957CA4700508D9C /* Images.xcassets */; };
 		733DE63A2957CC6900508D9C /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 733DE6392957CC6900508D9C /* Colors.xcassets */; };
 		735575712CB5C5C70059EA24 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 735575702CB5C5C70059EA24 /* Localizable.xcstrings */; };
+		73B0C0412F1A000100A1B2C3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 73B0C0402F1A000100A1B2C3 /* PrivacyInfo.xcprivacy */; };
 		73A11A022E2B100100436DCB /* HideKeyboardOnTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73A11A012E2B100100436DCB /* HideKeyboardOnTap.swift */; };
 		7360228F2CBC5896002E645C /* ThemedScreenBackgroundModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7360228E2CBC5896002E645C /* ThemedScreenBackgroundModifier.swift */; };
 		736022912CBC5AD9002E645C /* SearchableWithPrimaryActionModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736022902CBC5AD9002E645C /* SearchableWithPrimaryActionModifier.swift */; };
@@ -80,6 +81,7 @@
 		73B0C00A2F1A000100A1B2C3 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
 		73B0C00C2F1A000100A1B2C3 /* A11y.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = A11y.swift; sourceTree = "<group>"; };
 		73B0C0302F1A000100A1B2C3 /* MyNotes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MyNotes.entitlements; sourceTree = "<group>"; };
+		73B0C0402F1A000100A1B2C3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		73B0C0012F1A000100A1B2C3 /* StorageState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageState.swift; sourceTree = "<group>"; };
 		73B0C0032F1A000100A1B2C3 /* StorageErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageErrorView.swift; sourceTree = "<group>"; };
 		73B0C0052F1A000100A1B2C3 /* NoteRepositoryImplTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteRepositoryImplTests.swift; sourceTree = "<group>"; };
@@ -177,6 +179,7 @@
 				733DE6082957BF6900508D9C /* MyNotesApp.swift */,
 				73B0C0012F1A000100A1B2C3 /* StorageState.swift */,
 				73B0C0302F1A000100A1B2C3 /* MyNotes.entitlements */,
+				73B0C0402F1A000100A1B2C3 /* PrivacyInfo.xcprivacy */,
 				733DE6372957CA4700508D9C /* Images.xcassets */,
 				733DE6392957CC6900508D9C /* Colors.xcassets */,
 				733DE60C2957BF6B00508D9C /* Assets.xcassets */,
@@ -508,6 +511,7 @@
 			files = (
 				733DE6382957CA4700508D9C /* Images.xcassets in Resources */,
 				735575712CB5C5C70059EA24 /* Localizable.xcstrings in Resources */,
+				73B0C0412F1A000100A1B2C3 /* PrivacyInfo.xcprivacy in Resources */,
 				733DE63A2957CC6900508D9C /* Colors.xcassets in Resources */,
 				733DE6102957BF6B00508D9C /* Preview Assets.xcassets in Resources */,
 				733DE60D2957BF6B00508D9C /* Assets.xcassets in Resources */,
@@ -726,6 +730,7 @@
 				DEVELOPMENT_TEAM = Z22BS5844A;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -765,6 +770,7 @@
 				DEVELOPMENT_TEAM = Z22BS5844A;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

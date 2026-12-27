@@ -7,12 +7,14 @@
 
 import Combine
 import SwiftUI
+import os
 
 @MainActor
 final class AppSettings: ObservableObject {
   @Published var notesOrder: NotesOrder
   @Published var appTheme: AppTheme
 
+  nonisolated private static let logger = Logger(subsystem: "com.nikendo.app.MyNotes", category: "AppSettings")
   private var cancellables: Set<AnyCancellable> = []
 
   init() {
@@ -27,48 +29,19 @@ final class AppSettings: ObservableObject {
     }
     .store(in: &cancellables)
 
-    $appTheme.sink { [weak self] theme in
+    $appTheme.dropFirst().sink { [weak self] theme in
       UserDefaults.standard.set(theme.rawValue, forKey: "app_theme")
-      self?.changeAppIconWithoutAlert(theme)
+      self?.changeAppIcon(theme)
     }
     .store(in: &cancellables)
   }
 
   private func changeAppIcon(_ theme: AppTheme) {
-    DispatchQueue.main.async {
-      let iconName: String
-      switch theme {
-      case .spring: iconName = "SpringAppIcon"
-      case .summer: iconName = "SummerAppIcon"
-      case .autumn: iconName = "AutumnAppIcon"
-      case .winter: iconName = "WinterAppIcon"
-      }
-
-      UIApplication.shared.setAlternateIconName(iconName) { error in
-        print("App icon changing error: \(error?.localizedDescription ?? "Undefined error")")
-      }
-    }
-  }
-
-  private func changeAppIconWithoutAlert(_ theme: AppTheme) {
-    if UIApplication.shared.responds(to: #selector(getter: UIApplication.supportsAlternateIcons)) && UIApplication.shared.supportsAlternateIcons { // Mark 1
-
-      let iconName: String
-      switch theme {
-      case .spring: iconName = "SpringAppIcon"
-      case .summer: iconName = "SummerAppIcon"
-      case .autumn: iconName = "AutumnAppIcon"
-      case .winter: iconName = "WinterAppIcon"
-      }
-
-      typealias setAlternateIconNameClosure = @convention(c) (NSObject, Selector, NSString?, @escaping (NSError) -> ()) -> () // Mark 2.
-
-      let selectorString = "_setAlternateIconName:completionHandler:" // Mark 3
-
-      let selector = NSSelectorFromString(selectorString) // Mark 3
-      let imp = UIApplication.shared.method(for: selector) // Mark 4
-      let method = unsafeBitCast(imp, to: setAlternateIconNameClosure.self) // Mark 5
-      method(UIApplication.shared, selector, iconName as NSString?, { _ in }) // Mark 6
+    let application = UIApplication.shared
+    guard application.supportsAlternateIcons, application.alternateIconName != theme.iconName else { return }
+    application.setAlternateIconName(theme.iconName) { error in
+      guard let error else { return }
+      Self.logger.error("Failed to change the app icon: \(error.localizedDescription, privacy: .public)")
     }
   }
 
@@ -85,6 +58,15 @@ final class AppSettings: ObservableObject {
       case .summer: String(localized: L10n.Theme.summer)
       case .autumn: String(localized: L10n.Theme.autumn)
       case .winter: String(localized: L10n.Theme.winter)
+      }
+    }
+
+    var iconName: String {
+      switch self {
+      case .spring: "SpringAppIcon"
+      case .summer: "SummerAppIcon"
+      case .autumn: "AutumnAppIcon"
+      case .winter: "WinterAppIcon"
       }
     }
 
@@ -137,9 +119,41 @@ final class AppSettings: ObservableObject {
     var onBackgroundColor: Color {
       switch self {
       case .spring: SpringColors.onPrimaryContrainer
-      case .summer: SummerColors.onSecondaryContrainer
+      case .summer: SummerColors.onBackground
       case .autumn: AutumnColors.onSecondaryContrainer
       case .winter: WinterColors.onPrimaryContrainer
+      }
+    }
+
+    var accentColor: Color {
+      switch self {
+      case .spring: SpringColors.onSecondaryContrainer
+      case .summer: SummerColors.background
+      case .autumn: AutumnColors.background
+      case .winter: WinterColors.onSecondaryContrainer
+      }
+    }
+
+    var containerAccentColor: Color {
+      switch self {
+      case .autumn: AutumnColors.onPrimaryContrainer
+      case .spring, .summer, .winter: accentColor
+      }
+    }
+
+    var containerColorScheme: ColorScheme {
+      switch self {
+      case .autumn: .dark
+      case .spring, .summer, .winter: .light
+      }
+    }
+
+    var newNoteButtonForegroundColor: Color {
+      switch self {
+      case .spring: SpringColors.onPrimaryContrainer
+      case .summer: SummerColors.onPrimaryContrainer
+      case .autumn: AutumnColors.background
+      case .winter: .white
       }
     }
 
@@ -183,6 +197,7 @@ enum SpringColors: Colors {
 
 enum SummerColors: Colors {
   static var background: Color { Color(.summerBackground) }
+  static var onBackground: Color { Color(.summerOnBackground) }
   static var primaryContrainer: Color { Color(.summerPrimaryContainer) }
   static var onPrimaryContrainer: Color { Color(.summerOnPrimaryContainer) }
   static var onSecondaryContrainer: Color { Color(.summerOnSecondaryContainer) }

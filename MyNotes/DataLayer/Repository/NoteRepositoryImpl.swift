@@ -11,7 +11,7 @@ import Combine
 
 final class NoteRepositoryImpl: NoteRepository {
   
-  private let modelContext: ModelContext
+  private var modelContext: ModelContext
   private let notesSubject = CurrentValueSubject<[Note], Never>([])
 
   var notesPublisher: AnyPublisher<[Note], Never> {
@@ -41,7 +41,7 @@ final class NoteRepositoryImpl: NoteRepository {
     }
     
     guard modelContext.hasChanges else { return }
-    try modelContext.save()
+    try saveOrResetContext()
     try publishNotes()
   }
   
@@ -54,8 +54,17 @@ final class NoteRepositoryImpl: NoteRepository {
     modelContext.delete(persistentModel)
     
     guard modelContext.hasChanges else { return }
-    try modelContext.save()
+    try saveOrResetContext()
     try publishNotes()
+  }
+
+  private func saveOrResetContext() throws {
+    do {
+      try modelContext.save()
+    } catch {
+      modelContext = ModelContext(modelContext.container)
+      throw error
+    }
   }
 
   /// Publishes all notes sorted by date, oldest first.

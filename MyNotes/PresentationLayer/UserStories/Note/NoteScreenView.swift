@@ -42,6 +42,11 @@ struct NoteScreenView: View {
       }
     }
     .navigationBarBackButtonHidden()
+    .alert(Text(L10n.NoteScreen.saveErrorTitle), isPresented: $viewModel.isSaveErrorPresented) {
+    } message: {
+      Text(L10n.NoteScreen.saveErrorMessage)
+    }
+    .tint(appSettings.appTheme.containerAccentColor)
   }
 }
 
@@ -57,8 +62,11 @@ private extension NoteScreenView {
     ScrollView {
       VStack {
         headerView
-        subheaderView
-        textsView
+        Group {
+          subheaderView
+          textsView
+        }
+        .environment(\.colorScheme, appSettings.appTheme.containerColorScheme)
         Spacer()
       }
     }
@@ -71,6 +79,20 @@ private extension NoteScreenView {
         .labelStyle(.iconOnly)
         .padding()
         .accessibilityIdentifier(A11y.NoteScreen.closeButtonID)
+        .alert(
+          Text(L10n.NoteScreen.discardConfirmationTitle),
+          isPresented: $viewModel.isDiscardConfirmationPresented
+        ) {
+          Button(role: .destructive, action: viewModel.discardChanges) {
+            Text(L10n.NoteScreen.discard)
+          }
+          .accessibilityIdentifier(A11y.NoteScreen.confirmDiscardButtonID)
+          Button(role: .cancel) {} label: {
+            Text(L10n.NoteScreen.keepEditing)
+          }
+        } message: {
+          Text(L10n.NoteScreen.discardConfirmationMessage)
+        }
       
       Spacer()
       
@@ -131,7 +153,7 @@ private extension NoteScreenView {
     )
     .labelsHidden()
     .padding()
-    .tint(appSettings.appTheme.onPrimaryContainerColor)
+    .tint(appSettings.appTheme.containerAccentColor)
     .disabled(viewModel.noteViewState == .preview)
     .accessibilityLabel(A11y.NoteScreen.dateLabel)
     .accessibilityIdentifier(A11y.NoteScreen.datePickerID)
@@ -156,7 +178,7 @@ private extension NoteScreenView {
         .padding()
       }
     )
-    .accentColor(appSettings.appTheme.onPrimaryContainerColor)
+    .tint(appSettings.appTheme.onPrimaryContainerColor)
     .disabled(viewModel.noteViewState == .preview)
     .accessibilityLabel(A11y.NoteScreen.moodLabel)
     .accessibilityValue(A11y.Mood.label(for: viewModel.mood))

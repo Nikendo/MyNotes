@@ -30,6 +30,16 @@ enum L10n {
       defaultValue: "Cancel",
       comment: "Button that closes the delete confirmation without deleting"
     )
+    static let deleteErrorMessage = LocalizedStringResource(
+      "noteList.deleteError.message",
+      defaultValue: "The note is still in your list. Please try again.",
+      comment: "Message of the alert shown when a note could not be deleted"
+    )
+    static let deleteErrorTitle = LocalizedStringResource(
+      "noteList.deleteError.title",
+      defaultValue: "Couldn't Delete the Note",
+      comment: "Title of the alert shown when a note could not be deleted"
+    )
     static let emptyTitle = LocalizedStringResource(
       "noteList.empty.title",
       defaultValue: "No Notes Yet",
@@ -82,6 +92,26 @@ enum L10n {
       defaultValue: "Close",
       comment: "Button that closes the note screen"
     )
+    static let discard = LocalizedStringResource(
+      "noteScreen.discardConfirmation.discard",
+      defaultValue: "Discard Changes",
+      comment: "Button that closes the note without saving the changes"
+    )
+    static let keepEditing = LocalizedStringResource(
+      "noteScreen.discardConfirmation.keepEditing",
+      defaultValue: "Keep Editing",
+      comment: "Button that closes the dialog and returns to editing the note"
+    )
+    static let discardConfirmationMessage = LocalizedStringResource(
+      "noteScreen.discardConfirmation.message",
+      defaultValue: "Your changes to this note will be lost.",
+      comment: "Message of the dialog shown when closing a note with unsaved changes"
+    )
+    static let discardConfirmationTitle = LocalizedStringResource(
+      "noteScreen.discardConfirmation.title",
+      defaultValue: "Close without saving?",
+      comment: "Title of the dialog shown when closing a note with unsaved changes"
+    )
     static let edit = LocalizedStringResource(
       "noteScreen.edit",
       defaultValue: "Edit",
@@ -91,6 +121,16 @@ enum L10n {
       "noteScreen.save",
       defaultValue: "Save",
       comment: "Button that saves the note"
+    )
+    static let saveErrorMessage = LocalizedStringResource(
+      "noteScreen.saveError.message",
+      defaultValue: "Your text is still here. Make sure there is free space on your iPhone and try again.",
+      comment: "Message of the alert shown when a note could not be saved"
+    )
+    static let saveErrorTitle = LocalizedStringResource(
+      "noteScreen.saveError.title",
+      defaultValue: "Couldn't Save the Note",
+      comment: "Title of the alert shown when a note could not be saved"
     )
     static let titlePlaceholder = LocalizedStringResource(
       "noteScreen.titlePlaceholder",

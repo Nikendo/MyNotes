@@ -24,8 +24,7 @@ struct MyNotesApp: App {
           }
         }
       }
-      .preferredColorScheme(.light)
-      .tint(appSettings.appTheme.onSecondaryContainerColor)
+      .tint(appSettings.appTheme.accentColor)
     }
     .environmentObject(appSettings)
   }

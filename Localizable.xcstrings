@@ -73,6 +73,42 @@
         }
       }
     },
+    "a11y.noteList.clearSearch" : {
+      "comment" : "VoiceOver label of the button that clears the search field",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear text"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить текст"
+          }
+        }
+      }
+    },
+    "a11y.noteList.closeSearch" : {
+      "comment" : "VoiceOver label of the button that clears the search and closes the keyboard",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close search"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть поиск"
+          }
+        }
+      }
+    },
     "a11y.noteList.sortMenu" : {
       "comment" : "VoiceOver label of the menu that selects the notes order",
       "extractionState" : "manual",
@@ -213,6 +249,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удалить заметку?"
+          }
+        }
+      }
+    },
+    "noteList.deleteError.message" : {
+      "comment" : "Message of the alert shown when a note could not be deleted",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The note is still in your list. Please try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заметка осталась в списке. Попробуйте ещё раз."
+          }
+        }
+      }
+    },
+    "noteList.deleteError.title" : {
+      "comment" : "Title of the alert shown when a note could not be deleted",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't Delete the Note"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось удалить заметку"
           }
         }
       }
@@ -361,6 +433,78 @@
         }
       }
     },
+    "noteScreen.discardConfirmation.discard" : {
+      "comment" : "Button that closes the note without saving the changes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard Changes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не сохранять"
+          }
+        }
+      }
+    },
+    "noteScreen.discardConfirmation.keepEditing" : {
+      "comment" : "Button that closes the dialog and returns to editing the note",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Editing"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмена"
+          }
+        }
+      }
+    },
+    "noteScreen.discardConfirmation.message" : {
+      "comment" : "Message of the dialog shown when closing a note with unsaved changes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your changes to this note will be lost."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменения в заметке будут потеряны."
+          }
+        }
+      }
+    },
+    "noteScreen.discardConfirmation.title" : {
+      "comment" : "Title of the dialog shown when closing a note with unsaved changes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close without saving?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть без сохранения?"
+          }
+        }
+      }
+    },
     "noteScreen.edit" : {
       "comment" : "Button that switches the note to edit mode",
       "extractionState" : "manual",
@@ -411,6 +555,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранить"
+          }
+        }
+      }
+    },
+    "noteScreen.saveError.message" : {
+      "comment" : "Message of the alert shown when a note could not be saved",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your text is still here. Make sure there is free space on your iPhone and try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст остался на экране. Проверьте, есть ли на iPhone свободное место, и попробуйте ещё раз."
+          }
+        }
+      }
+    },
+    "noteScreen.saveError.title" : {
+      "comment" : "Title of the alert shown when a note could not be saved",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't Save the Note"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить заметку"
           }
         }
       }
