@@ -11,6 +11,8 @@ enum SystemIcons: String {
   case edit = "square.and.pencil"
   case accept = "checkmark"
   case search = "doc.text.magnifyingglass"
+  case support = "questionmark.circle"
+  case privacyPolicy = "hand.raised"
   
   var name: RawValue { rawValue }
 }

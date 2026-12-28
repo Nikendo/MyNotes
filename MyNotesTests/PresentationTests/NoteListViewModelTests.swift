@@ -301,6 +301,26 @@ private final class SaveNoteUseCaseMock: SaveNoteUseCase {
   }
 }
 
+@Suite("App links")
+struct AppLinkTests {
+  @Test(arguments: ["en", "ru", "es", "de", "ja"])
+  func opensThePageInTheAppLanguage(language: String) {
+    #expect(AppLink.support.url(language: language).absoluteString == "https://nikendo.github.io/Season-Notes/\(language)/support.html")
+    #expect(AppLink.privacyPolicy.url(language: language).absoluteString == "https://nikendo.github.io/Season-Notes/\(language)/privacy.html")
+  }
+
+  @Test func everyAppLanguageHasItsOwnPage() {
+    for language in Bundle.main.localizations where language != "Base" {
+      #expect(AppLink.privacyPolicy.url(language: language).pathComponents.contains(language))
+    }
+  }
+
+  @Test(arguments: ["fr", nil])
+  func opensTheEnglishPageForOtherLanguages(language: String?) {
+    #expect(AppLink.privacyPolicy.url(language: language) == AppLink.privacyPolicy.url(language: "en"))
+  }
+}
+
 private final class FetchAllNotesUseCaseMock: FetchAllNotesUseCase {
   private let notes: [Note]
 

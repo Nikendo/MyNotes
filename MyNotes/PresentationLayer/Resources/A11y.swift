@@ -15,6 +15,11 @@ enum A11y {
       defaultValue: "New note",
       comment: "VoiceOver label of the button that creates a note"
     )
+    static let menuLabel = LocalizedStringResource(
+      "a11y.noteList.menu",
+      defaultValue: "Menu",
+      comment: "VoiceOver label of the menu with app themes, support and the privacy policy"
+    )
     static let themeMenuLabel = LocalizedStringResource(
       "a11y.noteList.themeMenu",
       defaultValue: "Theme",
@@ -41,6 +46,8 @@ enum A11y {
     static let closeSearchButtonID = "noteList.closeSearchButton"
     static let addNoteButtonID = "noteList.addNoteButton"
     static let themeMenuID = "noteList.themeMenu"
+    static let supportLinkID = "noteList.supportLink"
+    static let privacyPolicyLinkID = "noteList.privacyPolicyLink"
     static let sortMenuID = "noteList.sortMenu"
     static let noteCellID = "noteList.noteCell"
     static let yearSeparatorID = "noteList.yearSeparator"

@@ -4,7 +4,7 @@ A simple diary app for iPhone. Write down how your day went, mark your mood and 
 
 - Four seasonal themes with matching app icons
 - Notes are stored only on your device
-- English and Russian
+- English, Russian, Spanish, German and Japanese
 - iOS 17 and later
 
 Built with SwiftUI and SwiftData, following Clean Architecture and MVVM.

@@ -77,6 +77,16 @@ enum L10n {
       defaultValue: "First oldest",
       comment: "Sort menu option: oldest notes on top"
     )
+    static let support = LocalizedStringResource(
+      "noteList.support",
+      defaultValue: "Support",
+      comment: "Menu item that opens the support web page"
+    )
+    static let privacyPolicy = LocalizedStringResource(
+      "noteList.privacyPolicy",
+      defaultValue: "Privacy Policy",
+      comment: "Menu item that opens the privacy policy web page"
+    )
   }
 
   enum Theme {

@@ -492,6 +492,9 @@
 				en,
 				Base,
 				ru,
+				es,
+				de,
+				ja,
 			);
 			mainGroup = 733DE5FC2957BF6900508D9C;
 			productRefGroup = 733DE6062957BF6900508D9C /* Products */;

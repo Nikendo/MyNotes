@@ -14,6 +14,7 @@ struct NoteCellView: View {
   @ScaledMetric(relativeTo: .largeTitle) private var dayFontSize: CGFloat = 48
   @ScaledMetric(relativeTo: .largeTitle) private var dayMarkHeight: CGFloat = 16
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+  @Environment(\.locale) private var locale
 
   var body: some View {
     contentView
@@ -48,7 +49,7 @@ struct NoteCellView: View {
   }
 
   @ViewBuilder private var dateView: some View {
-    let day = Text(note.date.formatted(Date.FormatStyle().day(.twoDigits)))
+    let day = Text(note.date.formatted(Date.FormatStyle().day(isMonthFirst ? .defaultDigits : .twoDigits)))
       // Scaled with Dynamic Type through @ScaledMetric: no text style is this large.
       .font(.system(size: dayFontSize, weight: .semibold))
       .background(alignment: .bottom) {
@@ -57,19 +58,33 @@ struct NoteCellView: View {
           .foregroundColor(appSettings.appTheme.noteDateRectangleColor)
           .padding(.bottom, 4)
       }
-    let month = Text(note.date.formatted(Date.FormatStyle().month(.wide)))
+    let month = Text(note.date.formatted(.verbatim("\(month: .wide)", locale: locale, timeZone: .current, calendar: .current)))
       .font(.title2.weight(.semibold))
     ViewThatFits(in: .horizontal) {
       HStack(alignment: .lastTextBaseline, spacing: 8) {
-        day
-        month
+        if isMonthFirst {
+          month
+          day
+        } else {
+          day
+          month
+        }
       }
       VStack(alignment: .leading, spacing: 0) {
-        day
-        month
+        if isMonthFirst {
+          month
+          day
+        } else {
+          day
+          month
+        }
       }
     }
     .foregroundColor(appSettings.appTheme.onPrimaryContainerColor)
+  }
+
+  private var isMonthFirst: Bool {
+    locale.language.languageCode == .japanese
   }
 
   @ViewBuilder private var moodView: some View {

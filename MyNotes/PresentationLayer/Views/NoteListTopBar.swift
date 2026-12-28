@@ -28,9 +28,19 @@ struct NoteListTopBar: ToolbarContent {
         }
       }
       .pickerStyle(.inline)
+      Section {
+        Link(destination: AppLink.support.url()) {
+          Label(L10n.NoteList.support, systemImage: SystemIcons.support.name)
+        }
+        .accessibilityIdentifier(A11y.NoteList.supportLinkID)
+        Link(destination: AppLink.privacyPolicy.url()) {
+          Label(L10n.NoteList.privacyPolicy, systemImage: SystemIcons.privacyPolicy.name)
+        }
+        .accessibilityIdentifier(A11y.NoteList.privacyPolicyLinkID)
+      }
     } label: {
       Label {
-        Text(A11y.NoteList.themeMenuLabel)
+        Text(A11y.NoteList.menuLabel)
       } icon: {
         Image(topBarSymbol: "line.3.horizontal")
       }
@@ -57,6 +67,19 @@ struct NoteListTopBar: ToolbarContent {
     .floatingTopBarItem(tint: appTheme.primaryContainerColor)
     .tint(.primary)
     .accessibilityIdentifier(A11y.NoteList.sortMenuID)
+  }
+}
+
+enum AppLink: String, CaseIterable {
+  case support = "support.html"
+  case privacyPolicy = "privacy.html"
+
+  private static let baseURL = URL(string: "https://nikendo.github.io/Season-Notes")!
+
+  func url(language: String? = Bundle.main.preferredLocalizations.first) -> URL {
+    let languages = ["en", "ru", "es", "de", "ja"]
+    let pageLanguage = language.flatMap { languages.contains($0) ? $0 : nil } ?? "en"
+    return Self.baseURL.appending(path: pageLanguage).appending(path: rawValue)
   }
 }
 
