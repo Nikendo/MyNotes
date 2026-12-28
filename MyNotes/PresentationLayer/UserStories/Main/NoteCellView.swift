@@ -58,7 +58,7 @@ struct NoteCellView: View {
           .foregroundColor(appSettings.appTheme.noteDateRectangleColor)
           .padding(.bottom, 4)
       }
-    let month = Text(note.date.formatted(Date.FormatStyle().month(.wide)))
+    let month = Text(note.date.formatted(.verbatim("\(month: .wide)", locale: locale, timeZone: .current, calendar: .current)))
       .font(.title2.weight(.semibold))
     ViewThatFits(in: .horizontal) {
       HStack(alignment: .lastTextBaseline, spacing: 8) {
