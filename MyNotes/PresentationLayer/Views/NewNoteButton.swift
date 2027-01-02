@@ -8,19 +8,19 @@
 import SwiftUI
 
 struct NewNoteButton: View {
-  let foregroundColor: Color
-  let action: () -> Void
+    let foregroundColor: Color
+    let action: () -> Void
 
-  var body: some View {
-    Button(action: action) {
-      Label {
-        Text(A11y.NoteList.addNoteLabel)
-      } icon: {
-        Image(systemName: "plus")
-          .symbolRenderingMode(.palette)
-          .foregroundStyle(foregroundColor)
-      }
+    var body: some View {
+        Button(action: action) {
+            Label {
+                Text(A11y.NoteList.addNoteLabel)
+            } icon: {
+                Image(systemName: "plus")
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(foregroundColor)
+            }
+        }
+        .accessibilityIdentifier(A11y.NoteList.addNoteButtonID)
     }
-    .accessibilityIdentifier(A11y.NoteList.addNoteButtonID)
-  }
 }

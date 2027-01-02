@@ -33,6 +33,10 @@ Every new Swift file starts with this header:
 
 Don't change the header (author or date) of existing files.
 
+## Formatting
+
+- Indent Swift code with 4 spaces, no tabs.
+
 ## Architecture
 
 Modules and dependency direction (arrow = "depends on"):
@@ -139,9 +143,9 @@ in PresentationLayer. No code generators or third-party libraries (SwiftGen, R.s
   with a dotted key, an English `defaultValue` and a `comment` for translators:
   ```swift
   enum L10n {
-    enum NoteList {
-      static let delete = LocalizedStringResource("noteList.delete", defaultValue: "Delete", comment: "Swipe action that deletes a note")
-    }
+      enum NoteList {
+          static let delete = LocalizedStringResource("noteList.delete", defaultValue: "Delete", comment: "Swipe action that deletes a note")
+      }
   }
   ```
   Use as `Text(L10n.NoteList.delete)`, `Button(L10n.NoteList.delete) { … }`, `String(localized: L10n.NoteList.delete)`.

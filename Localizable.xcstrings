@@ -1220,7 +1220,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закрыть"
+            "value" : "Сохранить"
           }
         }
       }

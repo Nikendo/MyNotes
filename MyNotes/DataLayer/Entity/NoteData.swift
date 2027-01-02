@@ -12,43 +12,43 @@ import SwiftData
 typealias NoteData = NotesSchemaCurrent.NoteData
 
 extension NotesSchemaV1 {
-  /// Frozen: never edit this class. To change the model, add `NotesSchemaV2` with its own `NoteData`.
-  @Model
-  final class NoteData {
-    @Attribute(.unique)
-    var id: UUID
-    var date: Date
-    var mood: Mood
-    var title: String
-    var message: String
+    /// Frozen: never edit this class. To change the model, add `NotesSchemaV2` with its own `NoteData`.
+    @Model
+    final class NoteData {
+        @Attribute(.unique)
+        var id: UUID
+        var date: Date
+        var mood: Mood
+        var title: String
+        var message: String
 
-    init(id: UUID, date: Date, mood: Mood, title: String, message: String) {
-      self.id = id
-      self.date = date
-      self.mood = mood
-      self.title = title
-      self.message = message
+        init(id: UUID, date: Date, mood: Mood, title: String, message: String) {
+            self.id = id
+            self.date = date
+            self.mood = mood
+            self.title = title
+            self.message = message
+        }
     }
-  }
 }
 
 extension Mood: Codable {
-  init(from decoder: Decoder) throws {
-    let container = try decoder.singleValueContainer()
-    let val = try container.decode(String.self)
-    self = switch val {
-    case "😔": Mood.sad
-    case "😐": Mood.normal
-    case "😃": Mood.happy
-    default: throw DecodingError.typeMismatch(Mood.self, DecodingError.Context.init(
-        codingPath: container.codingPath,
-        debugDescription: "Unexpected value of '\(val)'",
-        underlyingError: nil
-      ))
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let val = try container.decode(String.self)
+        self = switch val {
+        case "😔": Mood.sad
+        case "😐": Mood.normal
+        case "😃": Mood.happy
+        default: throw DecodingError.typeMismatch(Mood.self, DecodingError.Context.init(
+                codingPath: container.codingPath,
+                debugDescription: "Unexpected value of '\(val)'",
+                underlyingError: nil
+            ))
+        }
     }
-  }
 
-  enum CodingKeys: CodingKey {
-    case sad, normal, happy
-  }
+    enum CodingKeys: CodingKey {
+        case sad, normal, happy
+    }
 }

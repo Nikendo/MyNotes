@@ -8,13 +8,13 @@
 import Combine
 
 final class FetchAllNotesUseCaseImpl: FetchAllNotesUseCase {
-  private let repository: NoteRepository
+    private let repository: NoteRepository
   
-  init(repository: NoteRepository) {
-    self.repository = repository
-  }
+    init(repository: NoteRepository) {
+        self.repository = repository
+    }
 
-  var notesPublisher: AnyPublisher<[Note], Never> {
-    repository.notesPublisher
-  }
+    var notesPublisher: AnyPublisher<[Note], Never> {
+        repository.notesPublisher
+    }
 }
