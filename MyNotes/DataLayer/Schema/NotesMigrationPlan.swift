@@ -16,11 +16,11 @@ typealias NotesSchemaCurrent = NotesSchemaV1
 /// append it to `schemas`, add a `MigrationStage` from V1 to V2 and update `NotesSchemaCurrent`.
 /// Never edit or remove a version that has shipped.
 enum NotesMigrationPlan: SchemaMigrationPlan {
-  static var schemas: [any VersionedSchema.Type] {
-    [NotesSchemaV1.self]
-  }
+    static var schemas: [any VersionedSchema.Type] {
+        [NotesSchemaV1.self]
+    }
 
-  static var stages: [MigrationStage] {
-    []
-  }
+    static var stages: [MigrationStage] {
+        []
+    }
 }

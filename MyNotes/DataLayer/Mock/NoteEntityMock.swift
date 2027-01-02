@@ -8,13 +8,13 @@
 import Foundation
 
 enum NoteEntityMock {
-  static var mock: Note {
-    Note(
-      id: UUID(),
-      date: Date(),
-      mood: .normal,
-      title: "Multilined\nText\nFor this\nnote",
-      message: "Multy\nMylty\nMultilined description\nFor\nThis note"
-    )
-  }
+    static var mock: Note {
+        Note(
+            id: UUID(),
+            date: Date(),
+            mood: .normal,
+            title: "Multilined\nText\nFor this\nnote",
+            message: "Multy\nMylty\nMultilined description\nFor\nThis note"
+        )
+    }
 }

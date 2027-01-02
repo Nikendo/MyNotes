@@ -8,9 +8,9 @@
 import Foundation
 
 extension NoteScreenViewModel {
-  enum ViewState: Equatable {
-    case preview
-    case new(filled: Bool)
-    case edit(filled: Bool)
-  }
+    enum ViewState: Equatable {
+        case preview
+        case new(filled: Bool)
+        case edit(filled: Bool)
+    }
 }

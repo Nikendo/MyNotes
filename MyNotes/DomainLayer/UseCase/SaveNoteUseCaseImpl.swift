@@ -7,13 +7,13 @@
 
 final class SaveNoteUseCaseImpl: SaveNoteUseCase {
   
-  private let repository: NoteRepository
+    private let repository: NoteRepository
   
-  init(repository: NoteRepository) {
-    self.repository = repository
-  }
+    init(repository: NoteRepository) {
+        self.repository = repository
+    }
   
-  func execute(note: Note) async throws {
-    try await repository.save(note: note)
-  }
+    func execute(note: Note) async throws {
+        try await repository.save(note: note)
+    }
 }

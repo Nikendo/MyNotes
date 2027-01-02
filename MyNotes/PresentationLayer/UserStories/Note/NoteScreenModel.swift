@@ -8,13 +8,13 @@
 import Foundation
 
 final class NoteScreenModel {
-  private let saveNoteUseCase: SaveNoteUseCase
+    private let saveNoteUseCase: SaveNoteUseCase
   
-  init(saveNoteUseCase: SaveNoteUseCase) {
-    self.saveNoteUseCase = saveNoteUseCase
-  }
+    init(saveNoteUseCase: SaveNoteUseCase) {
+        self.saveNoteUseCase = saveNoteUseCase
+    }
   
-  func saveNote(note: Note) async throws {
-    try await saveNoteUseCase.execute(note: note)
-  }
+    func saveNote(note: Note) async throws {
+        try await saveNoteUseCase.execute(note: note)
+    }
 }

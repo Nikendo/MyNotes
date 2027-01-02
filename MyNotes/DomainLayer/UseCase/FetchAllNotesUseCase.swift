@@ -8,5 +8,5 @@
 import Combine
 
 protocol FetchAllNotesUseCase: AnyObject {
-  var notesPublisher: AnyPublisher<[Note], Never> { get }
+    var notesPublisher: AnyPublisher<[Note], Never> { get }
 }

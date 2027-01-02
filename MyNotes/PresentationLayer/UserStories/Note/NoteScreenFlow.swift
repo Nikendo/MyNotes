@@ -8,11 +8,11 @@
 import Foundation
 
 extension NoteScreenViewModel {
-  enum Flow {
-    enum Destination {
-      case none
-      case save
-      case cancel
+    enum Flow {
+        enum Destination {
+            case none
+            case save
+            case cancel
+        }
     }
-  }
 }

@@ -7,7 +7,7 @@
 
 
 enum Mood: String, CaseIterable {
-  case sad = "😔"
-  case normal = "😐"
-  case happy = "😃"
+    case sad = "😔"
+    case normal = "😐"
+    case happy = "😃"
 }

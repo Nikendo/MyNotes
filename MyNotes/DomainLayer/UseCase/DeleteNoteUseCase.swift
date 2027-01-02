@@ -6,5 +6,5 @@
 //
 
 protocol DeleteNoteUseCase: AnyObject {
-  func execute(note: Note) async throws
+    func execute(note: Note) async throws
 }

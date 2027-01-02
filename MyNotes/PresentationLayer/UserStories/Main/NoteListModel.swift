@@ -8,19 +8,19 @@
 import Combine
 
 final class NoteListModel {
-  private let fetchAllNotesUseCase: FetchAllNotesUseCase
-  private let deleteNoteUseCase: DeleteNoteUseCase
+    private let fetchAllNotesUseCase: FetchAllNotesUseCase
+    private let deleteNoteUseCase: DeleteNoteUseCase
 
-  var notesPublisher: AnyPublisher<[Note], Never> {
-    fetchAllNotesUseCase.notesPublisher
-  }
+    var notesPublisher: AnyPublisher<[Note], Never> {
+        fetchAllNotesUseCase.notesPublisher
+    }
   
-  init(fetchAllNotesUseCase: FetchAllNotesUseCase, deleteNoteUseCase: DeleteNoteUseCase) {
-    self.fetchAllNotesUseCase = fetchAllNotesUseCase
-    self.deleteNoteUseCase = deleteNoteUseCase
-  }
+    init(fetchAllNotesUseCase: FetchAllNotesUseCase, deleteNoteUseCase: DeleteNoteUseCase) {
+        self.fetchAllNotesUseCase = fetchAllNotesUseCase
+        self.deleteNoteUseCase = deleteNoteUseCase
+    }
   
-  func deleteNoteUseCase(note: Note) async throws {
-    try await deleteNoteUseCase.execute(note: note)
-  }
+    func deleteNoteUseCase(note: Note) async throws {
+        try await deleteNoteUseCase.execute(note: note)
+    }
 }

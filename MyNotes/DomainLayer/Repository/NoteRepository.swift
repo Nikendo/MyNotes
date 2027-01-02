@@ -8,8 +8,8 @@
 import Combine
 
 protocol NoteRepository: AnyObject {
-  var notesPublisher: AnyPublisher<[Note], Never> { get }
+    var notesPublisher: AnyPublisher<[Note], Never> { get }
 
-  func save(note: Note) async throws
-  func delete(note: Note) async throws
+    func save(note: Note) async throws
+    func delete(note: Note) async throws
 }
